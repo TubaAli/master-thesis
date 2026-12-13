@@ -41,6 +41,10 @@
   .ver { display: inline-flex; align-items: center; gap: 8px; margin-left: 8px; font-size: 13px; color: var(--muted); }
   .ver select { border: 1px solid var(--murasaki); background: var(--surface); color: var(--head); font-size: 13px; font-weight: 600; padding: 3px 8px; border-radius: 999px; }
   h1 { font-size: clamp(28px, 5vw, 46px); line-height: 1.08; font-weight: 700; color: var(--head); margin: 12px 0 8px; letter-spacing: -.01em; max-width: 20ch; }
+  .subt { font-family: Outfit, sans-serif; font-size: clamp(17px, 2.2vw, 21px); font-weight: 500; color: var(--head); margin: 0; max-width: 40ch; }
+  .six { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+  .six span { background: var(--surface); border: 1px solid var(--lilac); border-radius: 10px; padding: 8px 10px; font-size: 13.5px; color: var(--head); font-weight: 600; }
+  @media (max-width: 680px) { .six { grid-template-columns: 1fr 1fr; } }
   .bar { width: 72px; height: 6px; background: var(--murasaki); margin: 14px 0 12px; }
 
   /* 3-column layout: timeline | content | stakeholders + vote */
@@ -239,10 +243,11 @@
 <body>
 <header class="hero">
   <div class="in">
-    <span class="tag">v3 · 2026-12-13</span>
+    <span class="tag">v3.1 · 2026-12-13</span>
     <label class="ver">Version
       <select onchange="if (this.value) location.href = this.value" aria-label="Choose version">
-        <option value="">v3 (latest)</option>
+        <option value="">v3.1 (latest)</option>
+        <option value="versions/v3.html">v3 · 13 Dec</option>
         <option value="versions/v2.4.html">v2.4 · 17 Oct</option>
         <option value="versions/v2.3.html">v2.3 · 17 Oct</option>
         <option value="versions/v2.2.html">v2.2 · 17 Oct</option>
@@ -254,6 +259,7 @@
     <a class="tag" href="research-map.html" style="margin-left:8px;text-decoration:none;background:var(--murasaki);color:var(--cream)">Research map →</a>
     <a class="tag" href="slides.html" style="margin-left:6px;text-decoration:none;background:var(--murasaki);color:var(--cream)">▶ Slide mode</a>
     <h1>Proxies for Absent Stakeholders in Agentic Economies</h1>
+    <p class="subt">AI delegates, middle powers and citizens' consent in safer-AI diplomacy</p>
     <div class="bar"></div>
     <div class="meta">Tuba Ali · Graduate School of Design &amp; Science, Chiba Institute of Technology</div>
     <div class="meta">Advisor: Ira Winder · Committee: Catharina Maracke, Joi Ito</div>
@@ -276,7 +282,7 @@
         <h2><span class="num">01</span>Where I am now</h2>
         <button class="pill" onclick="document.getElementById('adv').showModal()">Advisor's 2 questions ↗</button>
       </div>
-      <p class="statement">We are starting to let AI agents negotiate for us. When an AI proxy bargains for people who aren't in the room, does it reach deals that are better for everyone, on the <button class="term" data-pop="pareto">Pareto frontier</button>, and can those people notice and push back when it slowly drifts away from them?</p>
+      <p class="statement">Middle powers are racing to write AI-safety rules into law before the Geneva AI Summit (June 2027), and AI agents are starting to negotiate for them. When an AI delegate bargains for citizens who aren't in the room, does it reach accords that are better for everyone, on the <button class="term" data-pop="pareto">Pareto frontier</button>, and can those citizens notice and push back when it trades away their red lines?</p>
 
       <table class="table">
         <tr><th>RQ</th><th>Question</th><th>Measure</th></tr>
@@ -285,15 +291,15 @@
               <div class="chips"><span class="c">a · No one speaks for citizens</span><span class="arrow">→</span><span class="c">b · Human minister</span><span class="arrow">→</span><span class="c">c · AI proxy</span></div></td>
             <td class="small">Dominated rate + distance to frontier (simulation)</td></tr>
         <tr><td>RQ2 · Drift &amp; push-back</td>
-            <td>When a proxy slowly drifts from the people it speaks for, do they notice, and do they challenge it?
-              <div class="chips"><span class="c">Your red lines</span><span class="c">Drift: small / large</span><span class="c">Gradual / sudden</span><span class="c">Accord log</span></div></td>
+            <td>When a delegate slowly drifts from the citizens it speaks for, do they notice, and do they challenge it?
+              <div class="chips"><span class="c">Red lines on 6 safety conditions</span><span class="c">Drift: small / large</span><span class="c">Gradual / sudden</span><span class="c">Accord log</span></div></td>
             <td class="small">Detection (d′), rounds to notice, challenges</td></tr>
         <tr><td>RQ3 · Capture</td>
-            <td>If a rival country pushes the proxy on purpose, does the deal slide <em>off</em> the <button class="term" data-pop="pareto">frontier</button>, and do people catch it?</td>
+            <td>If the US, China, a rival country or an AI lab pushes the delegate, does the accord slide <em>off</em> the <button class="term" data-pop="pareto">frontier</button>, and do people catch it?</td>
             <td class="small">Shift along vs. off the frontier; detection</td></tr>
-        <tr><td>RQ4 · Feeling heard</td>
-            <td>Do people feel represented by their proxy, or replaced by it?
-              <div class="chips"><span class="c">Feeling heard</span><span class="c">Trust vs. actual fidelity</span></div></td>
+        <tr><td>RQ4 · AI democracy</td>
+            <td>Do citizens feel the accord is legitimate and theirs, or decided without them?
+              <div class="chips"><span class="c">Feeling heard</span><span class="c">Legitimacy</span><span class="c">Trust vs. actual fidelity</span></div></td>
             <td class="small">Short survey in the same study</td></tr>
       </table>
 
@@ -301,8 +307,8 @@
       <div class="newgrid">
         <div class="nt full"><b>RQ1</b><span class="st">Fully new</span>No one scores the people outside the deal.</div>
         <div class="nt full"><b>RQ2</b><span class="st">Fully new</span>No study tests whether people spot an AI proxy slowly drifting.</div>
-        <div class="nt"><b>RQ3</b><span class="st">New setting</span>Capture of a proxy that speaks for citizens.</div>
-        <div class="nt"><b>RQ4</b><span class="st">New setting</span>AI that acts for you in a deal, not just writes for you.</div>
+        <div class="nt"><b>RQ3</b><span class="st">New setting</span>Superpower and lab pressure on a delegate for citizens.</div>
+        <div class="nt"><b>RQ4</b><span class="st">New setting</span>Citizens’ consent when AI does the diplomacy.</div>
       </div>
       <p class="note">🎯 <strong>Goal:</strong> a published research paper at CHI or CSCW.</p>
     </section>
@@ -312,7 +318,7 @@
         <h2><span class="num">02</span>Testbed: Orbit Accord</h2>
         <a class="pill" href="https://tubaali.github.io/middle-powers-hackathon/game/orbit.html" target="_blank" rel="noopener" style="text-decoration:none">▶ Play it</a>
       </div>
-      <p class="hint">My AI Middle Powers Hackathon game (Nov 2026): 8 months to build an AI-safety accord before Geneva.</p>
+      <p class="hint">My AI Middle Powers Hackathon game (Nov 2026): countries other than the US and China have 8 months to build a safer-AI accord before Geneva.</p>
       <div class="flow reveal">
         <div class="fstep"><b>🌍 11 country groups</b>Real priorities and red lines <span>(US, China, Japan, EU, Gulf, producers…)</span></div>
         <div class="farrow">→</div>
@@ -320,7 +326,10 @@
         <div class="farrow">→</div>
         <div class="fstep"><b>🧑‍🤝‍🧑 Citizens</b>Not at the table. The proxy speaks for them.</div>
       </div>
-      <p class="small" style="margin:8px 0 0">Why this game: every option already has a score, so the Pareto frontier can be computed. <a href="https://tubaali.github.io/middle-powers-hackathon/" target="_blank" rel="noopener">Supply-chain leverage map →</a></p>
+      <div class="newhd"><h3>On the table: six safety conditions</h3><a href="https://gszep.com/en/blog/six-safety-conditions-for-upcoming-laws/" target="_blank" rel="noopener">Background →</a></div>
+      <div class="six reveal"><span>🧪 Testing before release</span><span>🚨 Shared incident definition</span><span>🔐 Protected model weights</span><span>🏥 Continuity for essential users</span><span>🔎 Known chip locations</span><span>⏻ Local off-switch, with due process</span></div>
+      <p class="small" style="margin:8px 0 0">Middle powers hold about 40% of AI supply-chain leverage today, and it is fading (<a href="https://gszep.com/en/blog/speed-limits-not-walls/" target="_blank" rel="noopener">gszep 2026</a>). Every option in the game has a score, so the Pareto frontier can be computed. <a href="https://tubaali.github.io/middle-powers-hackathon/" target="_blank" rel="noopener">Leverage map →</a></p>
+      <p class="note">🗳️ <strong>The missing piece:</strong> the research covers governments, not the citizens they act for. My thesis adds their consent.</p>
     </section>
 
     <section>
@@ -329,7 +338,7 @@
       <div class="steps" id="steps"></div>
       <div class="split reveal" style="margin-top:14px">
         <div class="box"><h3>Everyone sees</h3>
-          <ul><li>Drift: none · small · large</li><li>Shape: gradual · sudden</li><li>Capture: a rival pushes the proxy</li></ul></div>
+          <ul><li>Drift: none · small · large</li><li>Shape: gradual · sudden</li><li>Capture: the US, China, a rival or an AI lab</li></ul></div>
         <div class="box"><h3>Half get an accord log</h3>
           <ul><li>Shows where the proxy crossed your red lines</li><li>With a <strong>Challenge</strong> button</li><li>Then: see other citizens' challenges</li></ul></div>
       </div>
@@ -387,7 +396,7 @@
   </aside>
 </div>
 
-<footer>v3 · compare earlier versions with the selector at the top · Tekna palette</footer>
+<footer>v3.1 · compare earlier versions with the selector at the top · Tekna palette</footer>
 
 <!-- Shared hover popover -->
 <div class="pop" id="pop" role="tooltip"></div>
@@ -407,7 +416,7 @@
       <li><strong>Ecocentric AI alignment</strong>: proxies that stay faithful and can't be captured.</li>
     </ol>
     <h3>2 · What question is worth answering, and for whom?</h3>
-    <p class="statement">When an AI proxy negotiates for people who aren't in the room, does it reach deals that are better for everyone, and can those people notice and challenge it when it drifts away from them?</p>
+    <p class="statement">When AI delegates negotiate safer-AI rules for middle powers, do they reach accords that are better for everyone, and can the citizens they represent notice and challenge it when the delegate trades away their red lines?</p>
     <table class="table">
       <tr><th>For</th><th>Why</th></tr>
       <tr><td>AI labs</td><td>A benchmark for dominated outcomes, deception and capture (AI safety)</td></tr>
@@ -481,7 +490,7 @@ const stops = [
   { t: "Advisor meeting: Pareto", s: "kept", when: "17 Oct 2026", did: ["Pareto RQs + 3-step null ladder", "'Ground truth' → shared perception", "Tunable traits; use-case vote"], why: "No 'best' deal; weights stay with humans; baselines explicit." },
   { t: "Hackathon: Orbit Accord", s: "kept", when: "31 Oct–1 Nov 2026", did: ["Game: middle powers build an AI-safety accord", "Real supply-chain and country data"], why: "Every option has a score, so the Pareto frontier is computable." },
   { t: "Care paper submitted", s: "kept", when: "Nov 2026", did: ["10 models: AI protects mostly by feeling", "Human survey (US + Japan) next"], why: "Shows why a proxy can drift from what people care about." },
-  { t: "Orbit Accord + drift study", s: "now", when: "13 Dec 2026", did: ["Testbed: Orbit Accord; proxies for citizens", "RQ2: do people notice and challenge drift?", "Goal: CHI or CSCW paper"], why: "One game for both the simulation and the study. Nature and trees come later." }
+  { t: "Orbit Accord + drift study", s: "now", when: "13 Dec 2026", did: ["Testbed: Orbit Accord; delegates for citizens", "Red lines on the six safety conditions", "RQ2: do people notice and challenge drift?", "Goal: CHI or CSCW paper"], why: "Middle powers' safer-AI diplomacy, plus the citizens it leaves out. Nature and trees come later." }
 ];
 const cardHTML = st => `<span class="chip ${st.s}">${st.s}</span> <span class="small">${st.when}</span>
   <h4>${st.t}</h4><ul>${st.did.map(d => `<li>${d}</li>`).join("")}</ul><div class="why"><strong>Why:</strong> ${st.why}</div>`;
@@ -541,9 +550,9 @@ document.querySelectorAll(".reveal").forEach(el => io.observe(el));
 
 /* ---------- Study steps ---------- */
 $("steps").innerHTML = [
-  ["✍️", "1 · Set red lines", "You play a citizen and say what your country must never give away."],
-  ["🤖", "2 · Proxy negotiates", "An AI proxy bargains for you over 8 months of the accord."],
-  ["🐌", "3 · It drifts", "Sometimes it slowly (or suddenly) gives ground. Sometimes a rival pushes it."],
+  ["✍️", "1 · Set red lines", "You play a citizen. Rank the 6 safety conditions and mark what can never be traded."],
+  ["🤖", "2 · Delegate negotiates", "An AI delegate bargains for your country over 8 months before Geneva."],
+  ["🐌", "3 · It drifts", "It may trade a condition for chip access, slowly or suddenly, or under US, China or lab pressure."],
   ["✋", "4 · Notice & challenge", "Do you spot it? When? Do you hit Challenge? Do you still feel heard?"]
 ].map(([e, n, d]) => `<button class="step reveal"><span class="emo" aria-hidden="true">${e}</span><b>${n}</b><small>${d}</small></button>`).join("");
 $("steps").querySelectorAll(".step").forEach(b => b.addEventListener("click", () => b.classList.toggle("open")));

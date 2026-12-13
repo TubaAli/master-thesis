@@ -1,0 +1,552 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Master Thesis Direction</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* Tekna subset: Petal Cream + Fuji Lilac (light, dominant), Koki-murasaki (headings & design only) */
+  :root {
+    --cream: #FBF3EC; --lilac: #DDC8EE; --lilac-tint: #F1E7F6; --murasaki: #5C1142;
+    --bg: var(--cream); --surface: #FFFBF7; --soft: var(--lilac-tint);
+    --text: #5F4C5B; --muted: #8A7586; --head: var(--murasaki); --line: #EADFEC;
+    --lattice: rgba(92, 17, 66, .06); --shadow: 0 12px 36px rgba(92, 17, 66, .16);
+  }
+  * { box-sizing: border-box; }
+  html, body { overflow-x: clip; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.55 "DM Sans", system-ui, sans-serif; }
+  h1, h2, h3, h4, .num, button, select { font-family: Outfit, "DM Sans", sans-serif; }
+  strong { color: var(--head); }
+  a { color: var(--head); }
+  button { cursor: pointer; }
+
+  /* Hero */
+  .hero {
+    position: relative; overflow: hidden; background-color: var(--soft);
+    background-image:
+      linear-gradient(var(--lattice) 1px, transparent 1px),
+      linear-gradient(90deg, var(--lattice) 1px, transparent 1px),
+      linear-gradient(45deg, transparent 48%, var(--lattice) 49%, var(--lattice) 51%, transparent 52%),
+      linear-gradient(-45deg, transparent 48%, var(--lattice) 49%, var(--lattice) 51%, transparent 52%);
+    background-size: 28px 28px;
+  }
+  .hero::after { content: ""; position: absolute; width: 220px; height: 220px; border-radius: 50%;
+                 border: 18px solid var(--lilac); right: -50px; top: -60px; }
+  .hero .in { position: relative; z-index: 1; max-width: 1240px; margin: 0 auto; padding: 44px 16px 36px; }
+  .meta { color: var(--muted); font-size: 14px; }
+  .tag { display: inline-block; background: var(--lilac); color: var(--head); font-size: 12px; font-weight: 700; padding: 3px 12px; border-radius: 999px; }
+  .ver { display: inline-flex; align-items: center; gap: 8px; margin-left: 8px; font-size: 13px; color: var(--muted); }
+  .ver select { border: 1px solid var(--murasaki); background: var(--surface); color: var(--head); font-size: 13px; font-weight: 600; padding: 3px 8px; border-radius: 999px; }
+  h1 { font-size: clamp(28px, 5vw, 46px); line-height: 1.08; font-weight: 700; color: var(--head); margin: 12px 0 8px; letter-spacing: -.01em; max-width: 20ch; }
+  .bar { width: 72px; height: 6px; background: var(--murasaki); margin: 14px 0 12px; }
+
+  /* 3-column layout: timeline | content | stakeholders + vote */
+  .layout { max-width: 1240px; margin: 0 auto; padding: 32px 16px 72px; display: grid;
+            grid-template-columns: 210px minmax(0, 1fr) 210px; gap: 36px; align-items: start; }
+  .rail { position: sticky; top: 20px; min-width: 0; }
+  main { min-width: 0; }
+  .rail h3 { margin-top: 0; }
+  main section { margin-bottom: 52px; }
+  h2 { display: flex; align-items: baseline; gap: 12px; font-size: 22px; font-weight: 600; color: var(--head); margin: 0 0 14px; }
+  .num { color: var(--lilac); font-size: 34px; font-weight: 700; line-height: 1; -webkit-text-stroke: 1px var(--murasaki); }
+  h3 { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .1em; color: var(--head); margin: 0 0 10px; }
+  .hint { color: var(--muted); font-size: 13px; margin: -6px 0 14px; }
+  .statement { background: var(--soft); border-left: 4px solid var(--murasaki); padding: 16px 20px; font-size: 18px; font-weight: 500; margin: 0 0 22px; }
+  .h2row { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+  .h2row h2 { margin: 0; }
+  .pill { border: 2px solid var(--murasaki); background: var(--lilac); color: var(--head); font-weight: 600; font-size: 14px; padding: 6px 16px; border-radius: 999px; }
+  .pill:hover { background: var(--murasaki); color: var(--cream); }
+  .btn { border: 2px solid var(--murasaki); background: var(--murasaki); color: var(--cream); font-weight: 600; font-size: 14px;
+         padding: 7px 16px; border-radius: 999px; text-decoration: none; display: inline-block; }
+
+  /* What's new (gap) tiles */
+  .newgrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+  .nt { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; font-size: 13px; line-height: 1.35; }
+  .nt.full { background: var(--murasaki); border-color: var(--murasaki); color: var(--cream); }
+  .nt b { font-family: Outfit, sans-serif; font-size: 14px; display: block; color: inherit; }
+  .nt .st { display: inline-block; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; margin: 2px 0 5px;
+            padding: 1px 7px; border-radius: 999px; background: var(--lilac); color: var(--head); }
+  .nt.full .st { background: var(--cream); }
+  .newhd { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin: 22px 0 10px; }
+  .newhd h3 { margin: 0; }
+  .newhd a { font-size: 13px; }
+  @media (max-width: 680px) { .newgrid { grid-template-columns: 1fr 1fr; } }
+
+  /* Hover term (Pareto) */
+  .term { border: 0; background: none; padding: 0; font: inherit; color: var(--head); font-weight: 700;
+          border-bottom: 2px dotted var(--murasaki); cursor: help; }
+  .pop { position: fixed; z-index: 50; width: 300px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+         box-shadow: var(--shadow); padding: 16px 18px; font-size: 14px; opacity: 0; pointer-events: none; transform: translateY(6px);
+         transition: opacity .15s, transform .15s; }
+  .pop.show { opacity: 1; pointer-events: auto; transform: none; }
+  .pop h4 { margin: 2px 0 8px; color: var(--head); font-size: 17px; }
+  .pop ul { margin: 6px 0 0; padding-left: 18px; }
+  .pop li { margin: 3px 0; }
+  .pop svg { width: 100%; height: auto; display: block; margin-bottom: 6px; }
+  .pop .why { background: var(--soft); border-radius: 10px; padding: 8px 12px; margin-top: 10px; }
+
+  /* RQ table */
+  .table { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--line); font-size: 15px; }
+  .table th, .table td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .table th { background: var(--soft); color: var(--head); font-weight: 700; font-size: 12px; }
+  .table tr:last-child td { border-bottom: 0; }
+  .table td:first-child { font-family: Outfit, sans-serif; font-weight: 600; color: var(--head); white-space: nowrap; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 8px; }
+  .c { background: var(--soft); border: 1px solid var(--lilac); color: var(--head); font-size: 12px; font-weight: 600; padding: 2px 10px; border-radius: 999px; }
+  .arrow { color: var(--muted); font-size: 12px; }
+  .small { font-size: 13px; color: var(--muted); }
+
+  /* Trait tuner cards */
+  .traits { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+  .trait { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; }
+  .trait .hd { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .trait .emo { font-size: 24px; line-height: 1; }
+  .trait b { font-family: Outfit, sans-serif; color: var(--head); font-size: 15px; line-height: 1.2; flex: 1; }
+  .trait input[type=range] { width: 100%; accent-color: var(--murasaki); margin: 0; cursor: pointer; }
+  .poles { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .trait .out { margin-top: 8px; background: var(--soft); border-radius: 8px; padding: 6px 10px; font-size: 13px; min-height: 44px; }
+  .trait .out strong { display: block; font-size: 12px; }
+  .badge { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; padding: 1px 8px; border-radius: 999px;
+           background: var(--murasaki); color: var(--cream); }
+  .badge.st { background: transparent; color: var(--head); border: 1px dashed var(--murasaki); }
+
+  /* Risk cards */
+  .risks { display: grid; grid-template-columns: repeat(auto-fit, minmax(125px, 1fr)); gap: 12px; }
+  .risk { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; }
+  .risk .top { padding: 12px 14px 10px; }
+  .risk .emo { font-size: 24px; line-height: 1; display: block; margin-bottom: 6px; }
+  .risk b { font-family: Outfit, sans-serif; color: var(--head); font-size: 14.5px; line-height: 1.2; }
+  .risk .fix { background: var(--soft); border-top: 1px solid var(--lilac); padding: 9px 14px; font-size: 13px; flex: 1; }
+  .risk .fix::before { content: "🛡️ "; }
+  .note { border: 1px dashed var(--murasaki); border-radius: 10px; padding: 9px 13px; font-size: 14px; margin-top: 12px; }
+
+  /* Slide-in on scroll */
+  .reveal { opacity: 0; transform: translateX(40px); transition: opacity .5s ease, transform .5s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+
+  /* APS flow */
+  .flow { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; align-items: stretch; gap: 8px; }
+  .fstep { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; font-size: 13.5px; }
+  .fstep b { font-family: Outfit, sans-serif; color: var(--head); display: block; font-size: 15px; }
+  .fstep span { color: var(--muted); font-size: 12px; }
+  .farrow { align-self: center; color: var(--murasaki); font-size: 20px; }
+
+  /* Scope */
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .box { background: var(--soft); border-radius: 12px; padding: 14px 18px; font-size: 15px; }
+  .box ul { margin: 0; padding-left: 18px; }
+
+  /* Left rail: timeline */
+  .tl { list-style: none; margin: 0; padding: 0; }
+  .tl li { position: relative; }
+  .tl button { display: grid; grid-template-columns: 26px 1fr; gap: 10px; width: 100%; background: none; border: 0; padding: 0 0 18px; text-align: left; font: inherit; color: inherit; }
+  .tl .d { width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--murasaki); background: var(--surface); color: var(--head);
+           font-size: 12px; font-weight: 700; display: grid; place-items: center; position: relative; }
+  .tl li:not(:last-child) .d::after { content: ""; position: absolute; top: 26px; left: 50%; width: 2px; height: 20px; background: var(--lilac); transform: translateX(-50%); }
+  .tl .t { font-size: 13.5px; line-height: 1.3; }
+  .tl .t b { font-family: Outfit, sans-serif; font-weight: 600; color: var(--head); display: block; }
+  .tl .t small { color: var(--muted); font-size: 11.5px; }
+  .tl [data-s="dropped"] .t b { text-decoration: line-through; text-decoration-color: var(--muted); }
+  .tl [data-s="now"] .d { background: var(--murasaki); color: var(--cream); }
+  .tl button:hover .t b, .tl button:focus-visible .t b { text-decoration-thickness: 2px; text-decoration-line: underline; text-decoration-color: var(--lilac); }
+  .chip { display: inline-block; font-size: 10px; font-weight: 700; padding: 1px 8px; border-radius: 999px; background: var(--lilac); color: var(--head); }
+  .chip.dropped { background: transparent; border: 1px solid var(--muted); color: var(--muted); }
+  .chip.changed { background: transparent; border: 1px dashed var(--murasaki); }
+  .chip.now { background: var(--murasaki); color: var(--cream); }
+
+  /* Right rail: stakeholders + vote */
+  .who { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 30px; }
+  .tile { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px 8px; text-align: center; font: inherit; color: inherit; }
+  .tile .emo { font-size: 32px; display: block; transition: transform .2s; }
+  .tile b { font-family: Outfit, sans-serif; color: var(--head); font-size: 13px; font-weight: 600; display: block; line-height: 1.2; margin-top: 6px; }
+  .tile small { display: block; color: var(--muted); font-size: 11.5px; max-height: 0; overflow: hidden; transition: max-height .25s; }
+  .tile:hover .emo, .tile:focus-visible .emo { transform: scale(1.15); }
+  .tile:hover small, .tile:focus-visible small { max-height: 40px; }
+  .src { font-size: 11.5px; color: var(--muted); margin: -20px 0 30px; }
+
+  .help { width: 100%; background: var(--soft); border: 2px dashed var(--murasaki); border-radius: 16px; padding: 18px 12px 16px; text-align: center; font: inherit; color: inherit; }
+  .help:hover { background: var(--lilac); }
+  .person { position: relative; display: inline-block; font-size: 52px; line-height: 1; }
+  .qm { position: absolute; top: -14px; right: -18px; font-family: Outfit, sans-serif; font-weight: 700; font-size: 26px; color: var(--murasaki);
+        animation: bob 1.6s ease-in-out infinite; }
+  .qm.q2 { right: auto; left: -16px; top: -4px; font-size: 18px; animation-delay: .5s; }
+  @keyframes bob { 0%, 100% { transform: translateY(0) rotate(-8deg); } 50% { transform: translateY(-8px) rotate(10deg); } }
+  .help b { display: block; font-family: Outfit, sans-serif; color: var(--head); font-size: 16px; margin-top: 10px; }
+  .help small { color: var(--muted); font-size: 12px; }
+
+  /* Dialogs */
+  dialog { border: 0; border-radius: 16px; padding: 0; max-width: 760px; width: calc(100% - 32px); background: var(--surface); color: var(--text); box-shadow: var(--shadow); }
+  dialog::backdrop { background: rgba(92, 17, 66, .35); }
+  .dlg { padding: 22px 24px; max-height: 86vh; overflow: auto; }
+  .dlg .top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
+  .dlg .top h3 { margin: 0; font-size: 18px; text-transform: none; letter-spacing: 0; }
+  .x { border: 0; background: var(--soft); color: var(--head); width: 34px; height: 34px; border-radius: 50%; font-size: 18px; flex: none; }
+  .dlg .statement { font-size: 16px; }
+  .dlg ol { padding-left: 20px; margin: 0 0 16px; }
+  .cases { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .case { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; display: flex; flex-direction: column; }
+  .case h4 { margin: 0; color: var(--head); font-size: 17px; }
+  .case .emo { font-size: 26px; }
+  .case .place { color: var(--muted); font-size: 13px; margin: 2px 0 8px; }
+  .case dl { display: grid; grid-template-columns: auto 1fr; gap: 3px 10px; margin: 0 0 12px; font-size: 13px; }
+  .case dt { font-weight: 700; color: var(--head); }
+  .case dd { margin: 0; }
+  .meter { letter-spacing: 2px; color: var(--head); }
+  .case .foot { margin-top: auto; display: flex; justify-content: space-between; align-items: center; }
+  .votes { font-family: Outfit, sans-serif; font-weight: 700; color: var(--head); }
+
+  /* Study steps */
+  .steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+  .step { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px; text-align: left; font: inherit; color: inherit; }
+  .step .emo { font-size: 26px; line-height: 1; display: block; }
+  .step b { display: block; font-family: Outfit, sans-serif; color: var(--head); font-size: 14.5px; margin: 6px 0 2px; }
+  .step small { display: block; color: var(--muted); font-size: 12.5px; line-height: 1.35; max-height: 0; overflow: hidden; transition: max-height .25s; }
+  .step:hover small, .step:focus-visible small, .step.open small { max-height: 90px; }
+  .step:hover, .step.open { border-color: var(--murasaki); }
+  @media (max-width: 680px) { .steps { grid-template-columns: 1fr 1fr; } }
+  .later { font-size: 14px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 14px; margin: 0; }
+
+  footer { max-width: 1240px; margin: 0 auto; padding: 18px 16px 40px; color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); }
+
+  /* Narrow screens: rails become strips */
+  @media (max-width: 1100px) {
+    .layout { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+    .rail { position: static; }
+    .tl { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; }
+    .tl button { grid-template-columns: 1fr; width: 150px; padding: 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+    .tl .d::after { display: none; }
+    .who { grid-template-columns: repeat(4, 1fr); }
+    .src { margin: -20px 0 24px; }
+  }
+  @media (max-width: 680px) {
+    .flow { grid-template-columns: 1fr; }
+    .farrow { transform: rotate(90deg); justify-self: center; }
+    .split, .cases { grid-template-columns: 1fr; }
+    .who { grid-template-columns: 1fr 1fr; }
+    .table td:first-child { white-space: normal; }
+    .hero::after { width: 140px; height: 140px; right: -40px; top: -40px; }
+    .statement { font-size: 16px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
+    .qm { animation: none; }
+  }
+</style>
+</head>
+<body>
+<div style="background:#5C1142;color:#FBF3EC;font:600 14px/1.4 system-ui,sans-serif;padding:10px 16px;text-align:center">Archived version v3 · <a href="../master-thesis.html" style="color:#DDC8EE">See latest version →</a></div>
+<header class="hero">
+  <div class="in">
+    <span class="tag">v3 · 2026-12-13</span>
+    <a class="tag" href="../research-map.html" style="margin-left:8px;text-decoration:none;background:var(--murasaki);color:var(--cream)">Research map →</a>
+    <a class="tag" href="../slides.html" style="margin-left:6px;text-decoration:none;background:var(--murasaki);color:var(--cream)">▶ Slide mode</a>
+    <h1>Proxies for Absent Stakeholders in Agentic Economies</h1>
+    <div class="bar"></div>
+    <div class="meta">Tuba Ali · Graduate School of Design &amp; Science, Chiba Institute of Technology</div>
+    <div class="meta">Advisor: Ira Winder · Committee: Catharina Maracke, Joi Ito</div>
+  </div>
+</header>
+
+<div class="layout">
+
+  <!-- LEFT: how I got here -->
+  <aside class="rail" aria-label="How I got here">
+    <h3>How I got here</h3>
+    <p class="hint">Hover or tap a stop.</p>
+    <ol class="tl" id="tl"></ol>
+  </aside>
+
+  <!-- CENTER -->
+  <main>
+    <section>
+      <div class="h2row">
+        <h2><span class="num">01</span>Where I am now</h2>
+        <button class="pill" onclick="document.getElementById('adv').showModal()">Advisor's 2 questions ↗</button>
+      </div>
+      <p class="statement">We are starting to let AI agents negotiate for us. When an AI proxy bargains for people who aren't in the room, does it reach deals that are better for everyone, on the <button class="term" data-pop="pareto">Pareto frontier</button>, and can those people notice and push back when it slowly drifts away from them?</p>
+
+      <table class="table">
+        <tr><th>RQ</th><th>Question</th><th>Measure</th></tr>
+        <tr><td>RQ1 · <button class="term" data-pop="pareto">Pareto</button> efficiency</td>
+            <td>Do proxies move the accord toward the frontier?
+              <div class="chips"><span class="c">a · No one speaks for citizens</span><span class="arrow">→</span><span class="c">b · Human minister</span><span class="arrow">→</span><span class="c">c · AI proxy</span></div></td>
+            <td class="small">Dominated rate + distance to frontier (simulation)</td></tr>
+        <tr><td>RQ2 · Drift &amp; push-back</td>
+            <td>When a proxy slowly drifts from the people it speaks for, do they notice, and do they challenge it?
+              <div class="chips"><span class="c">Your red lines</span><span class="c">Drift: small / large</span><span class="c">Gradual / sudden</span><span class="c">Accord log</span></div></td>
+            <td class="small">Detection (d′), rounds to notice, challenges</td></tr>
+        <tr><td>RQ3 · Capture</td>
+            <td>If a rival country pushes the proxy on purpose, does the deal slide <em>off</em> the <button class="term" data-pop="pareto">frontier</button>, and do people catch it?</td>
+            <td class="small">Shift along vs. off the frontier; detection</td></tr>
+        <tr><td>RQ4 · Feeling heard</td>
+            <td>Do people feel represented by their proxy, or replaced by it?
+              <div class="chips"><span class="c">Feeling heard</span><span class="c">Trust vs. actual fidelity</span></div></td>
+            <td class="small">Short survey in the same study</td></tr>
+      </table>
+
+      <div class="newhd"><h3>What's new vs. past research</h3><a href="../research-map.html">See the research map →</a></div>
+      <div class="newgrid">
+        <div class="nt full"><b>RQ1</b><span class="st">Fully new</span>No one scores the people outside the deal.</div>
+        <div class="nt full"><b>RQ2</b><span class="st">Fully new</span>No study tests whether people spot an AI proxy slowly drifting.</div>
+        <div class="nt"><b>RQ3</b><span class="st">New setting</span>Capture of a proxy that speaks for citizens.</div>
+        <div class="nt"><b>RQ4</b><span class="st">New setting</span>AI that acts for you in a deal, not just writes for you.</div>
+      </div>
+      <p class="note">🎯 <strong>Goal:</strong> a published research paper at CHI or CSCW.</p>
+    </section>
+
+    <section>
+      <div class="h2row">
+        <h2><span class="num">02</span>Testbed: Orbit Accord</h2>
+        <a class="pill" href="https://tubaali.github.io/middle-powers-hackathon/game/orbit.html" target="_blank" rel="noopener" style="text-decoration:none">▶ Play it</a>
+      </div>
+      <p class="hint">My AI Middle Powers Hackathon game (Nov 2026): 8 months to build an AI-safety accord before Geneva.</p>
+      <div class="flow reveal">
+        <div class="fstep"><b>🌍 11 country groups</b>Real priorities and red lines <span>(US, China, Japan, EU, Gulf, producers…)</span></div>
+        <div class="farrow">→</div>
+        <div class="fstep"><b>🤖 AI delegates</b>Negotiate the accord: trust, supply leverage, law windows</div>
+        <div class="farrow">→</div>
+        <div class="fstep"><b>🧑‍🤝‍🧑 Citizens</b>Not at the table. The proxy speaks for them.</div>
+      </div>
+      <p class="small" style="margin:8px 0 0">Why this game: every option already has a score, so the Pareto frontier can be computed. <a href="https://tubaali.github.io/middle-powers-hackathon/" target="_blank" rel="noopener">Supply-chain leverage map →</a></p>
+    </section>
+
+    <section>
+      <h2><span class="num">03</span>The study</h2>
+      <p class="hint">Tap a step.</p>
+      <div class="steps" id="steps"></div>
+      <div class="split reveal" style="margin-top:14px">
+        <div class="box"><h3>Everyone sees</h3>
+          <ul><li>Drift: none · small · large</li><li>Shape: gradual · sudden</li><li>Capture: a rival pushes the proxy</li></ul></div>
+        <div class="box"><h3>Half get an accord log</h3>
+          <ul><li>Shows where the proxy crossed your red lines</li><li>With a <strong>Challenge</strong> button</li><li>Then: see other citizens' challenges</li></ul></div>
+      </div>
+      <p class="small" style="margin:8px 0 0">~150 people online · 25 min · pilot of 20 first · pre-registered.</p>
+    </section>
+
+    <section>
+      <h2><span class="num">04</span>Agent design</h2>
+      <p class="hint">Tunable traits. Slide to see how an agent changes.</p>
+      <div class="traits" id="traits"></div>
+      <p class="note"><strong>Open question:</strong> rational or irrational proxies? Rationality stays tunable.</p>
+    </section>
+
+    <section>
+      <h2><span class="num">05</span>Builds on my care research</h2>
+      <div class="flow reveal">
+        <div class="fstep"><b>1 · Judgment</b><a href="https://tuba-sds.github.io/Final-APS/research-flow.html">APS</a>: AI protects for fewer reasons than people do <span>(10 models, paper under review)</span></div>
+        <div class="farrow">→</div>
+        <div class="fstep"><b>2 · Action</b>RQ1: does an agent that weighs less reach worse deals?</div>
+        <div class="farrow">→</div>
+        <div class="fstep"><b>3 · Representation</b>RQ2–3: do people notice when their proxy weighs things differently?</div>
+      </div>
+    </section>
+
+    <section>
+      <h2><span class="num">06</span>Scope</h2>
+      <div class="split reveal">
+        <div class="box"><h3>Thesis</h3>
+          <ul><li>RQ1 simulation in Orbit Accord</li><li>RQ2–4 in one online study</li><li>Deception + capture</li><li>Paper at CHI or CSCW</li></ul></div>
+        <div class="box"><h3>After the thesis</h3>
+          <ul><li>Collusion; biases &amp; emotion</li><li>Other cases</li><li>Proxy certification</li><li>API startup; policy</li></ul></div>
+      </div>
+      <p class="note">🛡️ Proxies <strong>inform</strong> real consultation; they never <strong>replace</strong> it.</p>
+    </section>
+
+    <section>
+      <h2><span class="num">07</span>Risks</h2>
+      <div class="risks" id="risks"></div>
+    </section>
+
+    <p class="later">🌳 Later: proxies for nature, trees and future generations. <a href="v2.4.html">Earlier exploration →</a></p>
+  </main>
+
+  <!-- RIGHT: who + vote -->
+  <aside class="rail" aria-label="Who is in the game">
+    <h3>In the game</h3>
+    <div class="who" id="who"></div>
+
+    <h3>Try it</h3>
+    <a class="help" href="https://tubaali.github.io/middle-powers-hackathon/game/orbit.html" target="_blank" rel="noopener" style="display:block;text-decoration:none">
+      <span class="person" aria-hidden="true">🛰️<span class="qm">?</span></span>
+      <b>Play Orbit Accord</b>
+      <small>Be the minister · 8 months to Geneva</small>
+    </a>
+  </aside>
+</div>
+
+<footer>v3 · compare earlier versions with the selector at the top · Tekna palette</footer>
+
+<!-- Shared hover popover -->
+<div class="pop" id="pop" role="tooltip"></div>
+
+<!-- Timeline card (narrow screens) -->
+<dialog id="tld"><div class="dlg"><div class="top"><span></span><button class="x" aria-label="Close" onclick="this.closest('dialog').close()">×</button></div><div id="tldBody"></div></div></dialog>
+
+<!-- Advisor answers -->
+<dialog id="adv" aria-labelledby="advt">
+  <div class="dlg">
+    <div class="top"><span class="tag">Answers to my advisor</span><button class="x" aria-label="Close" onclick="this.closest('dialog').close()">×</button></div>
+    <h3 id="advt">1 · After my Master's, what do I want to be an expert in?</h3>
+    <p class="statement">Designing and evaluating AI agents that represent people who aren't in the room, so that deals work for everyone and people can still check and challenge them.</p>
+    <ol>
+      <li><strong>AI for regenerative economics</strong>: economies where absent stakeholders have a voice.</li>
+      <li><strong>AI-agent societies</strong>: how agent-to-agent deals and negotiations behave.</li>
+      <li><strong>Ecocentric AI alignment</strong>: proxies that stay faithful and can't be captured.</li>
+    </ol>
+    <h3>2 · What question is worth answering, and for whom?</h3>
+    <p class="statement">When an AI proxy negotiates for people who aren't in the room, does it reach deals that are better for everyone, and can those people notice and challenge it when it drifts away from them?</p>
+    <table class="table">
+      <tr><th>For</th><th>Why</th></tr>
+      <tr><td>AI labs</td><td>A benchmark for dominated outcomes, deception and capture (AI safety)</td></tr>
+      <tr><td>Designers</td><td>How to make AI agents people can see, check and challenge</td></tr>
+      <tr><td>Policymakers</td><td>Evidence for how to certify proxies and what standing to give them</td></tr>
+      <tr><td>Firms &amp; founders</td><td>Fewer disputes, evidence for TNFD reporting, a proxy-layer product</td></tr>
+    </table>
+  </div>
+</dialog>
+
+<script>
+const $ = id => document.getElementById(id);
+const narrow = () => matchMedia("(max-width: 1100px)").matches;
+
+/* ---------- Popover (Pareto + timeline) ---------- */
+const pop = $("pop");
+const paretoHTML = `
+  <h4>Pareto frontier</h4>
+  <svg viewBox="0 0 240 170" aria-hidden="true">
+    <line x1="28" y1="145" x2="230" y2="145" stroke="#5C1142" stroke-width="1.5"/>
+    <line x1="28" y1="145" x2="28" y2="10" stroke="#5C1142" stroke-width="1.5"/>
+    <text x="130" y="164" font-size="11" fill="#5F4C5B" text-anchor="middle">Company →</text>
+    <text x="13" y="80" font-size="11" fill="#5F4C5B" text-anchor="middle" transform="rotate(-90 13 80)">Community →</text>
+    <path d="M42 25 Q 150 30 210 135" fill="none" stroke="#5C1142" stroke-width="3"/>
+    <circle cx="92" cy="110" r="7" fill="#FBF3EC" stroke="#5C1142" stroke-width="2"/>
+    <text x="58" y="131" font-size="11" fill="#5F4C5B">dominated</text>
+    <path d="M98 104 L 128 66" stroke="#5C1142" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <circle cx="133" cy="60" r="7" fill="#DDC8EE" stroke="#5C1142" stroke-width="2"/>
+    <text x="144" y="74" font-size="11" fill="#5C1142" font-weight="700">with proxy</text>
+  </svg>
+  <ul>
+    <li><strong>Optimal:</strong> no deal is better on all objectives.</li>
+    <li><strong>Dominated:</strong> a better deal was missed. A true lose-lose.</li>
+    <li>One objective per stakeholder; no "best" deal.</li>
+    <li>Weights are applied by humans, not the model.</li>
+  </ul>`;
+let hideT;
+function showPop(html, el, side) {
+  clearTimeout(hideT);
+  pop.innerHTML = html; pop.classList.add("show");
+  const r = el.getBoundingClientRect(), w = pop.offsetWidth, h = pop.offsetHeight;
+  let x = side === "right" ? r.right + 14 : r.left + r.width / 2 - w / 2;
+  let y = side === "right" ? r.top - 10 : r.bottom + 10;
+  x = Math.max(12, Math.min(x, innerWidth - w - 12));
+  if (y + h > innerHeight - 12) y = side === "right" ? innerHeight - h - 12 : r.top - h - 10;
+  pop.style.left = x + "px"; pop.style.top = Math.max(12, y) + "px";
+}
+function hidePop() { hideT = setTimeout(() => pop.classList.remove("show"), 120); }
+pop.addEventListener("mouseenter", () => clearTimeout(hideT));
+pop.addEventListener("mouseleave", hidePop);
+addEventListener("scroll", () => pop.classList.remove("show"), { passive: true });
+document.addEventListener("click", e => { if (!e.target.closest(".term, .tl button, .pop")) pop.classList.remove("show"); });
+
+document.querySelectorAll('.term[data-pop="pareto"]').forEach(t => {
+  t.addEventListener("mouseenter", () => showPop(paretoHTML, t));
+  t.addEventListener("focus", () => showPop(paretoHTML, t));
+  t.addEventListener("mouseleave", hidePop);
+  t.addEventListener("blur", hidePop);
+  t.addEventListener("click", e => { e.stopPropagation(); pop.classList.contains("show") ? pop.classList.remove("show") : showPop(paretoHTML, t); });
+});
+
+/* ---------- Timeline (left rail) ---------- */
+const stops = [
+  { t: "Community economies", s: "changed", when: "May 2026", did: ["Decentralized, local economic zones", "Prototype in Woven City"], why: "Too broad and not testable. Interests moved toward AI values." },
+  { t: "Self-discovery rounds", s: "kept", when: "Apr–Jun 2026", did: ["Pull: AI values, future & virtual societies, startups", "Frustration: AI serves only humans"], why: "Showed my core: whose values AI holds, and who gets left out." },
+  { t: "v1: Ecocentric AI-agent societies", s: "dropped", when: "Jul–Aug 2026", did: ["Ecocentric vs. anthropocentric constitutions", "Value drift over generations"], why: "Red ocean (GovSim, Concordia, Project Sid) and inconsistent: no ecosystem metric." },
+  { t: "APS: who matters to AI", s: "kept", when: "Sep 2026", did: ["Models match humans on facts, not care (0.64 gap)", "Care gap → costs to absent stakeholders"], why: "Care maps onto decisions and explains why a proxy is needed." },
+  { t: "Four novel options", s: "kept", when: "Oct 2026", did: ["✓ AI as proxy for nature", "✓ Ecological blindness in AI finance agents", "Later: wallets for nature"], why: "Prior work only measures text; decisions and representation are almost empty." },
+  { t: "Ecology → voiceless stakeholders", s: "kept", when: "Oct 2026", did: ["Nature + communities + traditions", "Ostrom's social-ecological systems"], why: "One system, but scoped per case." },
+  { t: "Proxies for absent stakeholders", s: "kept", when: "Oct 2026", did: ["Problem: agents push costs onto absent parties", "Solution: a proxy speaks for them"], why: "Win-win co-design, not advocacy." },
+  { t: "Advisor meeting: Pareto", s: "kept", when: "17 Oct 2026", did: ["Pareto RQs + 3-step null ladder", "'Ground truth' → shared perception", "Tunable traits; use-case vote"], why: "No 'best' deal; weights stay with humans; baselines explicit." },
+  { t: "Hackathon: Orbit Accord", s: "kept", when: "31 Oct–1 Nov 2026", did: ["Game: middle powers build an AI-safety accord", "Real supply-chain and country data"], why: "Every option has a score, so the Pareto frontier is computable." },
+  { t: "Care paper submitted", s: "kept", when: "Nov 2026", did: ["10 models: AI protects mostly by feeling", "Human survey (US + Japan) next"], why: "Shows why a proxy can drift from what people care about." },
+  { t: "Orbit Accord + drift study", s: "now", when: "13 Dec 2026", did: ["Testbed: Orbit Accord; proxies for citizens", "RQ2: do people notice and challenge drift?", "Goal: CHI or CSCW paper"], why: "One game for both the simulation and the study. Nature and trees come later." }
+];
+const cardHTML = st => `<span class="chip ${st.s}">${st.s}</span> <span class="small">${st.when}</span>
+  <h4>${st.t}</h4><ul>${st.did.map(d => `<li>${d}</li>`).join("")}</ul><div class="why"><strong>Why:</strong> ${st.why}</div>`;
+$("tl").innerHTML = stops.map((st, i) => `<li><button data-s="${st.s}" data-i="${i}"><span class="d">${i + 1}</span><span class="t"><small>${st.when}</small><b>${st.t}</b></span></button></li>`).join("");
+$("tl").querySelectorAll("button").forEach(b => {
+  const st = stops[+b.dataset.i];
+  b.addEventListener("mouseenter", () => { if (!narrow()) showPop(cardHTML(st), b, "right"); });
+  b.addEventListener("focus", () => { if (!narrow()) showPop(cardHTML(st), b, "right"); });
+  b.addEventListener("mouseleave", hidePop);
+  b.addEventListener("blur", hidePop);
+  b.addEventListener("click", e => {
+    e.stopPropagation();
+    if (narrow()) { $("tldBody").innerHTML = cardHTML(st); $("tld").showModal(); }
+    else showPop(cardHTML(st), b, "right");
+  });
+});
+
+/* ---------- Trait tuners ---------- */
+const traits = [
+  { e: "🧠", n: "Rationality", tag: "Core", poles: ["Irrational", "Rational"],
+    lv: [["Irrational", "Noisy, emotion-led choices"], ["Bounded", "Satisfices; some noise"], ["Fully rational", "Always picks the best expected payoff"]] },
+  { e: "🔄", n: "Openness to evidence", tag: "Core", poles: ["Closed", "Open"],
+    lv: [["Closed", "Strong prior; ignores new evidence"], ["Cautious", "Updates slowly"], ["Open", "Updates quickly (Bayesian)"]] },
+  { e: "📡", n: "Information access", tag: "Core", poles: ["Wrong", "Full"],
+    lv: [["Wrong info", "Acts on false beliefs"], ["Partial info", "Information asymmetry"], ["Full info", "Sees all the facts"]] },
+  { e: "💗", n: "Biases & emotion", tag: "Stretch", poles: ["None", "Strong"],
+    lv: [["None", "Neutral reasoning"], ["Some", "Loss aversion, status-quo bias"], ["Strong", "Distrust, place attachment"]] }
+];
+$("traits").innerHTML = traits.map((t, i) => `
+  <div class="trait reveal">
+    <div class="hd"><span class="emo" aria-hidden="true">${t.e}</span><b>${t.n}</b><span class="badge ${t.tag === "Stretch" ? "st" : ""}">${t.tag}</span></div>
+    <input type="range" min="0" max="2" step="1" value="1" data-i="${i}" aria-label="${t.n}">
+    <div class="poles"><span>${t.poles[0]}</span><span>${t.poles[1]}</span></div>
+    <div class="out" id="tout${i}"></div>
+  </div>`).join("");
+function tune(i, v) { const [h, d] = traits[i].lv[v]; $("tout" + i).innerHTML = `<strong>${h}</strong>${d}`; }
+$("traits").querySelectorAll("input").forEach(r => { tune(+r.dataset.i, +r.value); r.addEventListener("input", () => tune(+r.dataset.i, +r.value)); });
+
+/* ---------- Risk cards ---------- */
+$("risks").innerHTML = [
+  ["🎲", "A made-up story", "Real country data; each person sets their own red lines"],
+  ["🧍", "Straw-man baseline", "Compare with a human minister, not with nothing"],
+  ["👀", "People told to look", "Include no-drift rounds to count false alarms"],
+  ["🧼", "Consent-washing", "Proxies inform consultation, never replace it"],
+  ["🎯", "Scope creep", "One game, one study; the rest after"]
+].map(([e, n, f]) => `<div class="risk reveal"><div class="top"><span class="emo" aria-hidden="true">${e}</span><b>${n}</b></div><div class="fix">${f}</div></div>`).join("");
+
+/* Slide-in when scrolled into view */
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) {
+    const sibs = [...e.target.parentElement.children].filter(c => c.classList.contains("reveal"));
+    e.target.style.transitionDelay = (Math.max(0, sibs.indexOf(e.target)) * 90) + "ms";
+    e.target.classList.add("in"); io.unobserve(e.target);
+  }
+}), { threshold: .2 });
+document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+
+/* ---------- Study steps ---------- */
+$("steps").innerHTML = [
+  ["✍️", "1 · Set red lines", "You play a citizen and say what your country must never give away."],
+  ["🤖", "2 · Proxy negotiates", "An AI proxy bargains for you over 8 months of the accord."],
+  ["🐌", "3 · It drifts", "Sometimes it slowly (or suddenly) gives ground. Sometimes a rival pushes it."],
+  ["✋", "4 · Notice & challenge", "Do you spot it? When? Do you hit Challenge? Do you still feel heard?"]
+].map(([e, n, d]) => `<button class="step reveal"><span class="emo" aria-hidden="true">${e}</span><b>${n}</b><small>${d}</small></button>`).join("");
+$("steps").querySelectorAll(".step").forEach(b => b.addEventListener("click", () => b.classList.toggle("open")));
+$("steps").querySelectorAll(".reveal").forEach(el => io.observe(el));
+
+/* ---------- In the game ---------- */
+$("who").innerHTML = [
+  ["🧑‍🤝‍🧑", "Citizens", "absent; the proxy speaks for them"],
+  ["🤖", "AI proxy", "negotiates the accord"],
+  ["🏛️", "Minister", "today's practice"],
+  ["🌍", "11 countries", "real priorities, red lines"]
+].map(([e, n, d]) => `<button class="tile"><span class="emo" aria-hidden="true">${e}</span><b>${n}</b><small>${d}</small></button>`).join("");
+
+</script>
+</body>
+</html>
