@@ -198,6 +198,17 @@
   .case .foot { margin-top: auto; display: flex; justify-content: space-between; align-items: center; }
   .votes { font-family: Outfit, sans-serif; font-weight: 700; color: var(--head); }
 
+  /* Study steps */
+  .steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+  .step { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px; text-align: left; font: inherit; color: inherit; }
+  .step .emo { font-size: 26px; line-height: 1; display: block; }
+  .step b { display: block; font-family: Outfit, sans-serif; color: var(--head); font-size: 14.5px; margin: 6px 0 2px; }
+  .step small { display: block; color: var(--muted); font-size: 12.5px; line-height: 1.35; max-height: 0; overflow: hidden; transition: max-height .25s; }
+  .step:hover small, .step:focus-visible small, .step.open small { max-height: 90px; }
+  .step:hover, .step.open { border-color: var(--murasaki); }
+  @media (max-width: 680px) { .steps { grid-template-columns: 1fr 1fr; } }
+  .later { font-size: 14px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 14px; margin: 0; }
+
   footer { max-width: 1240px; margin: 0 auto; padding: 18px 16px 40px; color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); }
 
   /* Narrow screens: rails become strips */
@@ -228,10 +239,11 @@
 <body>
 <header class="hero">
   <div class="in">
-    <span class="tag">v2.4 · 2026-10-17</span>
+    <span class="tag">v3 · 2026-12-13</span>
     <label class="ver">Version
       <select onchange="if (this.value) location.href = this.value" aria-label="Choose version">
-        <option value="">v2.4 (latest)</option>
+        <option value="">v3 (latest)</option>
+        <option value="versions/v2.4.html">v2.4 · 17 Oct</option>
         <option value="versions/v2.3.html">v2.3 · 17 Oct</option>
         <option value="versions/v2.2.html">v2.2 · 17 Oct</option>
         <option value="versions/v2.1.html">v2.1 · 16 Oct</option>
@@ -264,90 +276,118 @@
         <h2><span class="num">01</span>Where I am now</h2>
         <button class="pill" onclick="document.getElementById('adv').showModal()">Advisor's 2 questions ↗</button>
       </div>
-      <p class="statement">We are starting to let AI agents buy, lend and negotiate for us, weighing trade-offs that touch things which can't speak for themselves. Can a proxy agent give those absent stakeholders a seat, and move outcomes toward the <button class="term" data-pop="pareto">Pareto frontier</button>?</p>
+      <p class="statement">We are starting to let AI agents negotiate for us. When an AI proxy bargains for people who aren't in the room, does it reach deals that are better for everyone, on the <button class="term" data-pop="pareto">Pareto frontier</button>, and can those people notice and push back when it slowly drifts away from them?</p>
 
       <table class="table">
         <tr><th>RQ</th><th>Question</th><th>Measure</th></tr>
         <tr><td>RQ1 · <button class="term" data-pop="pareto">Pareto</button> efficiency</td>
-            <td>Do proxies move outcomes toward the frontier?
-              <div class="chips"><span class="c">a · No representation</span><span class="arrow">→</span><span class="c">b · Today's practice</span><span class="arrow">→</span><span class="c">c · Proxy agents</span></div></td>
-            <td class="small">Dominated rate + distance to frontier</td></tr>
-        <tr><td>RQ2 · Proxy fidelity</td>
-            <td>Does the proxy see reality the way the people it represents do, and do they notice when it drifts?
-              <div class="chips"><span class="c">Red lines</span><span class="c">Beliefs about impact</span><span class="c">Bayesian updating</span><span class="c">Drift noticed</span></div></td>
-            <td class="small">Red-line agreement; belief &amp; update gaps; drift detection</td></tr>
-        <tr><td>RQ3 · Control &amp; capture</td>
-            <td>Who steers the proxy? Can deception or capture push the deal <em>off</em> the <button class="term" data-pop="pareto">frontier</button>?</td>
-            <td class="small">Shift along vs. off the frontier</td></tr>
-        <tr><td>RQ4 · Human flourishing <small>(pilot)</small></td>
-            <td>Does being represented make people feel more heard and more willing to participate, or does it replace their voice?
-              <div class="chips"><span class="c">Feeling heard</span><span class="c">Participation</span><span class="c">Agency</span></div></td>
-            <td class="small">Small pre/post survey</td></tr>
+            <td>Do proxies move the accord toward the frontier?
+              <div class="chips"><span class="c">a · No one speaks for citizens</span><span class="arrow">→</span><span class="c">b · Human minister</span><span class="arrow">→</span><span class="c">c · AI proxy</span></div></td>
+            <td class="small">Dominated rate + distance to frontier (simulation)</td></tr>
+        <tr><td>RQ2 · Drift &amp; push-back</td>
+            <td>When a proxy slowly drifts from the people it speaks for, do they notice, and do they challenge it?
+              <div class="chips"><span class="c">Your red lines</span><span class="c">Drift: small / large</span><span class="c">Gradual / sudden</span><span class="c">Accord log</span></div></td>
+            <td class="small">Detection (d′), rounds to notice, challenges</td></tr>
+        <tr><td>RQ3 · Capture</td>
+            <td>If a rival country pushes the proxy on purpose, does the deal slide <em>off</em> the <button class="term" data-pop="pareto">frontier</button>, and do people catch it?</td>
+            <td class="small">Shift along vs. off the frontier; detection</td></tr>
+        <tr><td>RQ4 · Feeling heard</td>
+            <td>Do people feel represented by their proxy, or replaced by it?
+              <div class="chips"><span class="c">Feeling heard</span><span class="c">Trust vs. actual fidelity</span></div></td>
+            <td class="small">Short survey in the same study</td></tr>
       </table>
-      <p class="small" style="margin:8px 0 0">RQ2 data: documented disputes, or APS Paper 2 if the use case fits.</p>
 
       <div class="newhd"><h3>What's new vs. past research</h3><a href="research-map.html">See the research map →</a></div>
       <div class="newgrid">
-        <div class="nt full"><b>RQ1</b><span class="st">Fully new</span>No one scores the parties outside the deal.</div>
-        <div class="nt"><b>RQ2</b><span class="st">New setting</span>A proxy built from real testimony. Do people notice when it drifts?</div>
-        <div class="nt"><b>RQ3</b><span class="st">New setting</span>Hijacking a proxy that speaks for outsiders.</div>
+        <div class="nt full"><b>RQ1</b><span class="st">Fully new</span>No one scores the people outside the deal.</div>
+        <div class="nt full"><b>RQ2</b><span class="st">Fully new</span>No study tests whether people spot an AI proxy slowly drifting.</div>
+        <div class="nt"><b>RQ3</b><span class="st">New setting</span>Capture of a proxy that speaks for citizens.</div>
         <div class="nt"><b>RQ4</b><span class="st">New setting</span>AI that acts for you in a deal, not just writes for you.</div>
       </div>
-      <p class="small" style="margin:8px 0 0">RQ2–4 borrow tested methods; RQ1 is the headline.</p>
+      <p class="note">🎯 <strong>Goal:</strong> a published research paper at CHI or CSCW.</p>
     </section>
 
     <section>
-      <h2><span class="num">02</span>Agent design</h2>
+      <div class="h2row">
+        <h2><span class="num">02</span>Testbed: Orbit Accord</h2>
+        <a class="pill" href="https://tubaali.github.io/middle-powers-hackathon/game/orbit.html" target="_blank" rel="noopener" style="text-decoration:none">▶ Play it</a>
+      </div>
+      <p class="hint">My AI Middle Powers Hackathon game (Nov 2026): 8 months to build an AI-safety accord before Geneva.</p>
+      <div class="flow reveal">
+        <div class="fstep"><b>🌍 11 country groups</b>Real priorities and red lines <span>(US, China, Japan, EU, Gulf, producers…)</span></div>
+        <div class="farrow">→</div>
+        <div class="fstep"><b>🤖 AI delegates</b>Negotiate the accord: trust, supply leverage, law windows</div>
+        <div class="farrow">→</div>
+        <div class="fstep"><b>🧑‍🤝‍🧑 Citizens</b>Not at the table. The proxy speaks for them.</div>
+      </div>
+      <p class="small" style="margin:8px 0 0">Why this game: every option already has a score, so the Pareto frontier can be computed. <a href="https://tubaali.github.io/middle-powers-hackathon/" target="_blank" rel="noopener">Supply-chain leverage map →</a></p>
+    </section>
+
+    <section>
+      <h2><span class="num">03</span>The study</h2>
+      <p class="hint">Tap a step.</p>
+      <div class="steps" id="steps"></div>
+      <div class="split reveal" style="margin-top:14px">
+        <div class="box"><h3>Everyone sees</h3>
+          <ul><li>Drift: none · small · large</li><li>Shape: gradual · sudden</li><li>Capture: a rival pushes the proxy</li></ul></div>
+        <div class="box"><h3>Half get an accord log</h3>
+          <ul><li>Shows where the proxy crossed your red lines</li><li>With a <strong>Challenge</strong> button</li><li>Then: see other citizens' challenges</li></ul></div>
+      </div>
+      <p class="small" style="margin:8px 0 0">~150 people online · 25 min · pilot of 20 first · pre-registered.</p>
+    </section>
+
+    <section>
+      <h2><span class="num">04</span>Agent design</h2>
       <p class="hint">Tunable traits. Slide to see how an agent changes.</p>
       <div class="traits" id="traits"></div>
       <p class="note"><strong>Open question:</strong> rational or irrational proxies? Rationality stays tunable.</p>
     </section>
 
     <section>
-      <h2><span class="num">03</span>Builds on my APS research</h2>
+      <h2><span class="num">05</span>Builds on my care research</h2>
       <div class="flow reveal">
-        <div class="fstep"><b>1 · Judgment</b><a href="https://tuba-sds.github.io/Final-APS/research-flow.html">APS</a>: models match humans on facts, not care <span>(0.64 gap)</span></div>
+        <div class="fstep"><b>1 · Judgment</b><a href="https://tuba-sds.github.io/Final-APS/research-flow.html">APS</a>: AI protects for fewer reasons than people do <span>(10 models, paper under review)</span></div>
         <div class="farrow">→</div>
-        <div class="fstep"><b>2 · Action</b>RQ1: does the care gap cause dominated outcomes?</div>
+        <div class="fstep"><b>2 · Action</b>RQ1: does an agent that weighs less reach worse deals?</div>
         <div class="farrow">→</div>
-        <div class="fstep"><b>3 · Representation</b>RQ2–3: does the proxy share perception and resist capture?</div>
+        <div class="fstep"><b>3 · Representation</b>RQ2–3: do people notice when their proxy weighs things differently?</div>
       </div>
-      <p class="note"><strong>Open (17 Oct):</strong> APS asks a slightly different question; RQ1 and RQ3 may stand without it.</p>
     </section>
 
     <section>
-      <h2><span class="num">04</span>Scope</h2>
+      <h2><span class="num">06</span>Scope</h2>
       <div class="split reveal">
-        <div class="box"><h3>Thesis · medium core</h3>
-          <ul><li>RQ1–RQ3 in simulation</li><li>Deception + capture</li><li>Rationality, openness, information access</li><li>1 use case (by vote)</li></ul></div>
+        <div class="box"><h3>Thesis</h3>
+          <ul><li>RQ1 simulation in Orbit Accord</li><li>RQ2–4 in one online study</li><li>Deception + capture</li><li>Paper at CHI or CSCW</li></ul></div>
         <div class="box"><h3>After the thesis</h3>
-          <ul><li>Collusion; biases &amp; emotion</li><li>Other use cases</li><li>Proxy certification</li><li>API startup; policy</li></ul></div>
+          <ul><li>Collusion; biases &amp; emotion</li><li>Other cases</li><li>Proxy certification</li><li>API startup; policy</li></ul></div>
       </div>
       <p class="note">🛡️ Proxies <strong>inform</strong> real consultation; they never <strong>replace</strong> it.</p>
     </section>
 
     <section>
-      <h2><span class="num">05</span>Risks</h2>
+      <h2><span class="num">07</span>Risks</h2>
       <div class="risks" id="risks"></div>
     </section>
+
+    <p class="later">🌳 Later: proxies for nature, trees and future generations. <a href="versions/v2.4.html">Earlier exploration →</a></p>
   </main>
 
   <!-- RIGHT: who + vote -->
-  <aside class="rail" aria-label="Absent stakeholders and vote">
-    <h3>Absent stakeholders</h3>
+  <aside class="rail" aria-label="Who is in the game">
+    <h3>In the game</h3>
     <div class="who" id="who"></div>
-    <p class="src">Ostrom's social-ecological systems + more-than-human design</p>
 
-    <h3>Your turn</h3>
-    <button class="help" onclick="openVote()">
-      <span class="person" aria-hidden="true">🤷<span class="qm">?</span><span class="qm q2">?</span></span>
-      <b>Help me choose a use case!</b>
-      <small>4 options · vote with 👍</small>
-    </button>
+    <h3>Try it</h3>
+    <a class="help" href="https://tubaali.github.io/middle-powers-hackathon/game/orbit.html" target="_blank" rel="noopener" style="display:block;text-decoration:none">
+      <span class="person" aria-hidden="true">🛰️<span class="qm">?</span></span>
+      <b>Play Orbit Accord</b>
+      <small>Be the minister · 8 months to Geneva</small>
+    </a>
   </aside>
 </div>
 
-<footer>v2.4 · compare earlier versions with the selector at the top · Tekna palette</footer>
+<footer>v3 · compare earlier versions with the selector at the top · Tekna palette</footer>
 
 <!-- Shared hover popover -->
 <div class="pop" id="pop" role="tooltip"></div>
@@ -355,31 +395,23 @@
 <!-- Timeline card (narrow screens) -->
 <dialog id="tld"><div class="dlg"><div class="top"><span></span><button class="x" aria-label="Close" onclick="this.closest('dialog').close()">×</button></div><div id="tldBody"></div></div></dialog>
 
-<!-- Vote -->
-<dialog id="vote" aria-labelledby="voteT">
-  <div class="dlg">
-    <div class="top"><h3 id="voteT">Which use case should the first simulation run on?</h3><button class="x" aria-label="Close" onclick="this.closest('dialog').close()">×</button></div>
-    <p class="small" style="margin:-4px 0 14px">Vote with a 👍 on GitHub (needs a GitHub account).</p>
-    <div class="cases" id="cases"></div>
-  </div>
-</dialog>
-
 <!-- Advisor answers -->
 <dialog id="adv" aria-labelledby="advt">
   <div class="dlg">
     <div class="top"><span class="tag">Answers to my advisor</span><button class="x" aria-label="Close" onclick="this.closest('dialog').close()">×</button></div>
     <h3 id="advt">1 · After my Master's, what do I want to be an expert in?</h3>
-    <p class="statement">Designing and evaluating AI agents that represent absent stakeholders in agentic economies, so that deals work for both business and society.</p>
+    <p class="statement">Designing and evaluating AI agents that represent people who aren't in the room, so that deals work for everyone and people can still check and challenge them.</p>
     <ol>
       <li><strong>AI for regenerative economics</strong>: economies where absent stakeholders have a voice.</li>
       <li><strong>AI-agent societies</strong>: how agent-to-agent deals and negotiations behave.</li>
       <li><strong>Ecocentric AI alignment</strong>: proxies that stay faithful and can't be captured.</li>
     </ol>
     <h3>2 · What question is worth answering, and for whom?</h3>
-    <p class="statement">When AI agents negotiate with each other, can a proxy agent represent the stakeholders who aren't at the table, share their perception of reality, resist capture, and move outcomes toward the Pareto frontier?</p>
+    <p class="statement">When an AI proxy negotiates for people who aren't in the room, does it reach deals that are better for everyone, and can those people notice and challenge it when it drifts away from them?</p>
     <table class="table">
       <tr><th>For</th><th>Why</th></tr>
       <tr><td>AI labs</td><td>A benchmark for dominated outcomes, deception and capture (AI safety)</td></tr>
+      <tr><td>Designers</td><td>How to make AI agents people can see, check and challenge</td></tr>
       <tr><td>Policymakers</td><td>Evidence for how to certify proxies and what standing to give them</td></tr>
       <tr><td>Firms &amp; founders</td><td>Fewer disputes, evidence for TNFD reporting, a proxy-layer product</td></tr>
     </table>
@@ -446,7 +478,10 @@ const stops = [
   { t: "Four novel options", s: "kept", when: "Oct 2026", did: ["✓ AI as proxy for nature", "✓ Ecological blindness in AI finance agents", "Later: wallets for nature"], why: "Prior work only measures text; decisions and representation are almost empty." },
   { t: "Ecology → voiceless stakeholders", s: "kept", when: "Oct 2026", did: ["Nature + communities + traditions", "Ostrom's social-ecological systems"], why: "One system, but scoped per case." },
   { t: "Proxies for absent stakeholders", s: "kept", when: "Oct 2026", did: ["Problem: agents push costs onto absent parties", "Solution: a proxy speaks for them"], why: "Win-win co-design, not advocacy." },
-  { t: "Advisor meeting: Pareto", s: "now", when: "17 Oct 2026", did: ["Pareto RQs + 3-step null ladder", "'Ground truth' → shared perception", "Tunable traits; use-case vote"], why: "No 'best' deal; weights stay with humans; baselines explicit." }
+  { t: "Advisor meeting: Pareto", s: "kept", when: "17 Oct 2026", did: ["Pareto RQs + 3-step null ladder", "'Ground truth' → shared perception", "Tunable traits; use-case vote"], why: "No 'best' deal; weights stay with humans; baselines explicit." },
+  { t: "Hackathon: Orbit Accord", s: "kept", when: "31 Oct–1 Nov 2026", did: ["Game: middle powers build an AI-safety accord", "Real supply-chain and country data"], why: "Every option has a score, so the Pareto frontier is computable." },
+  { t: "Care paper submitted", s: "kept", when: "Nov 2026", did: ["10 models: AI protects mostly by feeling", "Human survey (US + Japan) next"], why: "Shows why a proxy can drift from what people care about." },
+  { t: "Orbit Accord + drift study", s: "now", when: "13 Dec 2026", did: ["Testbed: Orbit Accord; proxies for citizens", "RQ2: do people notice and challenge drift?", "Goal: CHI or CSCW paper"], why: "One game for both the simulation and the study. Nature and trees come later." }
 ];
 const cardHTML = st => `<span class="chip ${st.s}">${st.s}</span> <span class="small">${st.when}</span>
   <h4>${st.t}</h4><ul>${st.did.map(d => `<li>${d}</li>`).join("")}</ul><div class="why"><strong>Why:</strong> ${st.why}</div>`;
@@ -487,11 +522,11 @@ $("traits").querySelectorAll("input").forEach(r => { tune(+r.dataset.i, +r.value
 
 /* ---------- Risk cards ---------- */
 $("risks").innerHTML = [
-  ["⚖️", "Contested perception", "Capture the spread of views, not just the average"],
-  ["🧍", "Straw-man baseline", "Measure today's representation; don't assume zero"],
-  ["🏛️", "Legitimacy", "Who appoints a proxy? A policy-track question"],
+  ["🎲", "A made-up story", "Real country data; each person sets their own red lines"],
+  ["🧍", "Straw-man baseline", "Compare with a human minister, not with nothing"],
+  ["👀", "People told to look", "Include no-drift rounds to count false alarms"],
   ["🧼", "Consent-washing", "Proxies inform consultation, never replace it"],
-  ["🎯", "Scope creep", "Medium core now; the rest after"]
+  ["🎯", "Scope creep", "One game, one study; the rest after"]
 ].map(([e, n, f]) => `<div class="risk reveal"><div class="top"><span class="emo" aria-hidden="true">${e}</span><b>${n}</b></div><div class="fix">${f}</div></div>`).join("");
 
 /* Slide-in when scrolled into view */
@@ -504,48 +539,24 @@ const io = new IntersectionObserver(es => es.forEach(e => {
 }), { threshold: .2 });
 document.querySelectorAll(".reveal").forEach(el => io.observe(el));
 
-/* ---------- Absent stakeholders ---------- */
+/* ---------- Study steps ---------- */
+$("steps").innerHTML = [
+  ["✍️", "1 · Set red lines", "You play a citizen and say what your country must never give away."],
+  ["🤖", "2 · Proxy negotiates", "An AI proxy bargains for you over 8 months of the accord."],
+  ["🐌", "3 · It drifts", "Sometimes it slowly (or suddenly) gives ground. Sometimes a rival pushes it."],
+  ["✋", "4 · Notice & challenge", "Do you spot it? When? Do you hit Challenge? Do you still feel heard?"]
+].map(([e, n, d]) => `<button class="step reveal"><span class="emo" aria-hidden="true">${e}</span><b>${n}</b><small>${d}</small></button>`).join("");
+$("steps").querySelectorAll(".step").forEach(b => b.addEventListener("click", () => b.classList.toggle("open")));
+$("steps").querySelectorAll(".reveal").forEach(el => io.observe(el));
+
+/* ---------- In the game ---------- */
 $("who").innerHTML = [
-  ["🌳", "Nature", "ecosystems, water, species"],
-  ["🏘️", "Local communities", "residents, neighbourhood ties"],
-  ["⛩️", "Cultural traditions", "sacred sites, festivals, crafts"],
-  ["👶", "Future generations", "people not yet born"]
+  ["🧑‍🤝‍🧑", "Citizens", "absent; the proxy speaks for them"],
+  ["🤖", "AI proxy", "negotiates the accord"],
+  ["🏛️", "Minister", "today's practice"],
+  ["🌍", "11 countries", "real priorities, red lines"]
 ].map(([e, n, d]) => `<button class="tile"><span class="emo" aria-hidden="true">${e}</span><b>${n}</b><small>${d}</small></button>`).join("");
 
-/* ---------- Vote (GitHub 👍 counts) ---------- */
-const REPO = "TubaAli/master-thesis";
-const cases = [
-  { n: 1, e: "🏭", t: "Data-centre siting", place: "Memphis, US (xAI Colossus) + Inzai, Japan",
-    f: [["Stakes", "US$64–156B delayed/blocked, 2024–25"], ["Testimony", "●●●"], ["Tradition", "●○○"], ["Buzz", "●●● vote 20 Oct 2026"]] },
-  { n: 2, e: "⛩️", t: "Overtourism", place: "Kyoto / Kamakura, Japan",
-    f: [["Stakes", "Tourism revenue vs. daily life"], ["Testimony", "●●○"], ["Tradition", "●●●"], ["Buzz", "●●○ seasonal"]] },
-  { n: 3, e: "🏦", t: "AI lending", place: "Global FinTech (advisor's example)",
-    f: [["Stakes", "Loans ignore third-party harm"], ["Testimony", "●○○"], ["Tradition", "●○○"], ["Buzz", "●●○ FinTech fit"]] },
-  { n: 4, e: "🦋", t: "Biodiversity credits", place: "Global voluntary nature market",
-    f: [["Stakes", "~US$3.5M in 2026 (tiny, early)"], ["Testimony", "●○○ expert debate"], ["Tradition", "●●○"], ["Buzz", "●●○ very new"]] }
-];
-$("cases").innerHTML = cases.map(c => `
-  <article class="case">
-    <span class="emo" aria-hidden="true">${c.e}</span>
-    <h4>${c.t}</h4>
-    <div class="place">${c.place}</div>
-    <dl>${c.f.map(([k, v]) => `<dt>${k}</dt><dd>${v.replace(/^([●○]+)/, '<span class="meter">$1</span>')}</dd>`).join("")}</dl>
-    <div class="foot"><span class="votes" id="v${c.n}">👍 –</span>
-      <a class="btn" href="https://github.com/${REPO}/issues/${c.n}" target="_blank" rel="noopener">Vote</a></div>
-  </article>`).join("");
-let loaded = false;
-function openVote() {
-  $("vote").showModal();
-  if (loaded) return; loaded = true;
-  cases.forEach(c => fetch(`https://api.github.com/repos/${REPO}/issues/${c.n}`)
-    .then(r => r.ok ? r.json() : null)
-    .then(d => { if (d) $("v" + c.n).textContent = `👍 ${d.reactions["+1"]}`; }).catch(() => {}));
-}
-
-addEventListener("pageshow", () => { const v = document.querySelector(".ver select"); if (v) v.value = ""; });
-
-/* Close dialogs on backdrop click */
-document.querySelectorAll("dialog").forEach(d => d.addEventListener("click", e => { if (e.target === d) d.close(); }));
 </script>
 </body>
 </html>
