@@ -107,7 +107,7 @@
     <a class="back" href="master-thesis.html">← Thesis page</a>
     <a class="back" href="slides.html" style="background:var(--murasaki);color:var(--cream);margin-left:6px">▶ Slide mode</a>
     <h1>Research Map</h1>
-    <p class="sub">My study step by step, the past research behind each step, and the datasets I can use.</p>
+    <p class="sub">v3 · My study step by step, the past research behind each step, and the datasets I can use.</p>
   </div>
 </header>
 
@@ -125,11 +125,10 @@
       <div class="row one">
         <div class="step">
           <span class="lbl"><span class="n">0</span>Foundation</span>
-          <h3>Does AI care about who matters?</h3>
-          <p>AI knows the facts about people and nature, but cares less than humans do.</p>
+          <h3>Does AI care about what people care about?</h3>
+          <p>AI protects for fewer reasons than people do. So a proxy can quietly drift from the people it speaks for.</p>
           <div class="refs">
             <a class="ref mine" href="https://tuba-sds.github.io/Final-APS/research-flow.html" target="_blank" rel="noopener">My APS research</a>
-            <a class="ref" href="https://dspace.ut.ee/items/eb68dcdb-87be-4d1f-8d20-f66c9a572caa" target="_blank" rel="noopener">Grasso 2025</a>
             <a class="ref" href="https://www.nature.com/articles/s41562-026-02611-4" target="_blank" rel="noopener">Chen 2026 (weak proxies)</a>
           </div>
         </div>
@@ -137,13 +136,15 @@
       <div class="arrow"></div>
 
       <div class="row one">
-        <div class="step">
-          <span class="lbl"><span class="n">1</span>Pick a case + collect real voices</span>
-          <h3>One real dispute, with what people actually said</h3>
-          <p>E.g. Memphis data centre: hearings, lawsuits, news.</p>
+        <div class="step key">
+          <span class="lbl"><span class="n">1</span>Testbed</span>
+          <h3>Orbit Accord: countries negotiate an AI-safety accord</h3>
+          <p>11 country groups with real priorities. Every option has a score, so the best deals can be computed.</p>
           <div class="refs">
-            <a class="ref" href="https://arxiv.org/abs/2402.17161v1" target="_blank" rel="noopener">LLM urban planning 2024</a>
-            <a class="ref" href="https://www.datacenterwatch.org/q3-q4-2025" target="_blank" rel="noopener">Data Center Watch</a>
+            <a class="ref mine" href="https://tubaali.github.io/middle-powers-hackathon/game/orbit.html" target="_blank" rel="noopener">Orbit Accord (my game)</a>
+            <a class="ref mine" href="https://tubaali.github.io/middle-powers-hackathon/" target="_blank" rel="noopener">Leverage map</a>
+            <a class="ref" href="https://arxiv.org/abs/2309.17234" target="_blank" rel="noopener">LLM-Stakeholders 2024</a>
+            <a class="ref" href="https://workshop-proceedings.icwsm.org/pdf/2025_34.pdf" target="_blank" rel="noopener">Port negotiation 2025</a>
           </div>
         </div>
       </div>
@@ -152,29 +153,13 @@
       <div class="row one">
         <div class="step key">
           <span class="lbl"><span class="n">2</span>Build the proxies</span>
-          <h3>How much grounding makes a proxy faithful?</h3>
-          <div class="ladder"><span>a · Demographics only</span><i>→</i><span>b · Real testimony</span><i>→</i><span>c · + Human correction</span></div>
-          <div class="refs">
-            <a class="ref" href="https://www.nature.com/articles/s41562-026-02611-4" target="_blank" rel="noopener">Chen 2026 = level a</a>
-            <a class="ref" href="https://arxiv.org/abs/2411.10109v1" target="_blank" rel="noopener">Park 2024: 1,000 people</a>
-            <a class="ref" href="https://arxiv.org/abs/2505.17479" target="_blank" rel="noopener">Twin-2K-500</a>
-            <span class="ref">Centaur 2025</span>
-            <a class="ref" href="https://arxiv.org/abs/2502.09369v1" target="_blank" rel="noopener">Jarrett: AI representatives</a>
-          </div>
-        </div>
-      </div>
-      <div class="arrow"></div>
-
-      <div class="row one">
-        <div class="step key">
-          <span class="lbl"><span class="n">3</span>Simulate the negotiation</span>
-          <h3>Company, town and proxy agents make a deal</h3>
-          <div class="ladder"><span>a · No representation</span><i>→</i><span>b · Today's practice</span><i>→</i><span>c · Proxy agents</span></div>
+          <h3>An AI delegate speaks for each country's citizens</h3>
+          <div class="ladder"><span>a · No one speaks for citizens</span><i>→</i><span>b · Human minister</span><i>→</i><span>c · AI proxy</span></div>
           <p>Agent traits are tunable: rationality, openness, information access.</p>
           <div class="refs">
-            <a class="ref" href="https://arxiv.org/abs/2309.17234" target="_blank" rel="noopener">LLM-Stakeholders 2024</a>
-            <a class="ref" href="https://workshop-proceedings.icwsm.org/pdf/2025_34.pdf" target="_blank" rel="noopener">Port negotiation 2025</a>
-            <a class="ref" href="https://arxiv.org/abs/2404.16698" target="_blank" rel="noopener">GovSim 2024</a>
+            <a class="ref" href="https://arxiv.org/abs/2502.09369v1" target="_blank" rel="noopener">Jarrett: AI representatives</a>
+            <a class="ref" href="https://arxiv.org/html/2607.02814" target="_blank" rel="noopener">Faithful Delegates</a>
+            <a class="ref" href="https://arxiv.org/abs/2602.12089" target="_blank" rel="noopener">Choose Your Agent 2026</a>
           </div>
         </div>
       </div>
@@ -183,32 +168,35 @@
 
       <div class="row three">
         <div class="step">
-          <span class="lbl"><span class="n">4</span>RQ1 · Pareto</span>
+          <span class="lbl"><span class="n">3</span>RQ1 · Pareto</span>
           <h3>Did the proxy avoid lose-lose deals?</h3>
+          <p>Simulation</p>
           <div class="refs">
             <a class="ref" href="https://arxiv.org/abs/2404.16698" target="_blank" rel="noopener">GovSim</a>
             <a class="ref" href="https://arxiv.org/html/2607.02814" target="_blank" rel="noopener">Faithful Delegates</a>
-            <span class="ref gap">Gap: no study scores absent parties (fully new)</span>
+            <span class="ref gap">Gap: no study scores the people outside the deal</span>
           </div>
         </div>
         <div class="step">
-          <span class="lbl"><span class="n">5</span>RQ2 · Fidelity</span>
-          <h3>Does the proxy see things like the people do?</h3>
+          <span class="lbl"><span class="n">4</span>RQ2 · Drift &amp; push-back</span>
+          <h3>Do people notice when their proxy drifts, and challenge it?</h3>
+          <p>Online study</p>
           <div class="refs">
-            <a class="ref" href="https://www.nature.com/articles/s41562-026-02611-4" target="_blank" rel="noopener">Chen 2026</a>
-            <a class="ref" href="https://arxiv.org/abs/2402.01908v1" target="_blank" rel="noopener">Wang: flattening</a>
-            <a class="ref" href="https://www.pewresearch.org/data-labs/2026/09/30/can-ai-stand-in-for-human-survey-takers-not-really/" target="_blank" rel="noopener">Pew 2026</a>
-            <span class="ref gap">Gap: a proxy for an absent group, inside a deal</span>
+            <a class="ref" href="https://doi.org/10.1145/2702123.2702556" target="_blank" rel="noopener">FeedVis 2015</a>
+            <a class="ref" href="https://arxiv.org/abs/2510.03667" target="_blank" rel="noopener">Invisible Saboteurs 2026</a>
+            <a class="ref" href="https://doi.org/10.1177/0018720810376055" target="_blank" rel="noopener">Automation complacency 2010</a>
+            <span class="ref gap">Gap: no study tests if people spot a proxy slowly drifting</span>
           </div>
         </div>
         <div class="step">
-          <span class="lbl"><span class="n">6</span>RQ3 · Capture</span>
-          <h3>Can someone trick or hijack the proxy?</h3>
+          <span class="lbl"><span class="n">5</span>RQ3 · Capture</span>
+          <h3>If a rival pushes the proxy, does anyone catch it?</h3>
+          <p>Inside the same study</p>
           <div class="refs">
             <a class="ref" href="https://arxiv.org/pdf/2510.15501v2" target="_blank" rel="noopener">AgoraBench</a>
             <a class="ref" href="https://arxiv.org/pdf/2603.07202" target="_blank" rel="noopener">Agent Red Teaming</a>
             <a class="ref" href="https://arxiv.org/abs/2502.14143v1" target="_blank" rel="noopener">Multi-Agent Risks 2025</a>
-            <span class="ref gap">Gap: hijacking a proxy that speaks for outsiders</span>
+            <span class="ref gap">Gap: capture of a proxy that speaks for citizens</span>
           </div>
         </div>
       </div>
@@ -217,11 +205,11 @@
 
       <div class="row one">
         <div class="step side">
-          <span class="lbl"><span class="n">7</span>RQ4 · Human pilot</span>
-          <h3>Do people feel more heard, or replaced?</h3>
+          <span class="lbl"><span class="n">6</span>RQ4 · Feeling heard</span>
+          <h3>Do people feel represented by their proxy, or replaced?</h3>
           <div class="refs">
             <span class="ref">Habermas Machine 2024</span>
-            <a class="ref" href="https://arxiv.org/abs/2309.01291" target="_blank" rel="noopener">Generative Social Choice</a>
+            <a class="ref" href="https://doi.org/10.1007/s11023-022-09611-z" target="_blank" rel="noopener">Contestable AI by Design</a>
             <span class="ref gap">Gap: AI acting for you, not writing for you</span>
           </div>
         </div>
@@ -230,9 +218,9 @@
 
       <div class="row one">
         <div class="step key">
-          <span class="lbl"><span class="n">8</span>Outputs</span>
-          <h3>Paper · open benchmark · "proxy label"</h3>
-          <p>Later: a proxy API (startup) and proxy certification rules (policy).</p>
+          <span class="lbl"><span class="n">7</span>Outputs</span>
+          <h3>A CHI or CSCW paper · an open Orbit Accord benchmark</h3>
+          <p>Later: proxies for nature and future generations, proxy certification, a proxy API.</p>
         </div>
       </div>
     </div>
@@ -247,18 +235,18 @@
           <circle cx="290" cy="270" r="215" fill="#DDC8EE" fill-opacity=".45" stroke="#5C1142" stroke-width="1.5"/>
           <circle cx="470" cy="270" r="215" fill="#F1E7F6" fill-opacity=".6" stroke="#5C1142" stroke-width="1.5"/>
           <circle cx="380" cy="430" r="215" fill="#EBDDF3" fill-opacity=".55" stroke="#5C1142" stroke-width="1.5"/>
-          <text x="190" y="38" text-anchor="middle" font-family="Outfit, sans-serif" font-size="19" font-weight="700" fill="#5C1142">What people value</text>
-          <text x="570" y="38" text-anchor="middle" font-family="Outfit, sans-serif" font-size="19" font-weight="700" fill="#5C1142">Real disputes</text>
-          <text x="380" y="682" text-anchor="middle" font-family="Outfit, sans-serif" font-size="19" font-weight="700" fill="#5C1142">Nature &amp; culture</text>
+          <text x="190" y="38" text-anchor="middle" font-family="Outfit, sans-serif" font-size="19" font-weight="700" fill="#5C1142">What citizens value</text>
+          <text x="570" y="38" text-anchor="middle" font-family="Outfit, sans-serif" font-size="19" font-weight="700" fill="#5C1142">Countries &amp; AI</text>
+          <text x="380" y="682" text-anchor="middle" font-family="Outfit, sans-serif" font-size="19" font-weight="700" fill="#5C1142">Negotiation games</text>
           <g id="dsLayer"></g>
-          <circle cx="380" cy="330" r="14" fill="#FFFBF7" stroke="#5C1142" stroke-dasharray="3 3"/>
-          <text x="380" y="335" text-anchor="middle" font-family="Outfit, sans-serif" font-size="14" font-weight="700" fill="#5C1142">?</text>
+          <circle cx="380" cy="330" r="22" fill="#5C1142"/>
+          <text x="380" y="335" text-anchor="middle" font-family="Outfit, sans-serif" font-size="14" font-weight="700" fill="#FBF3EC">me</text>
         </svg>
         <div class="list" id="list"></div>
       </div>
       <div>
         <div class="info" id="info" aria-live="polite"></div>
-        <div class="gapnote"><strong>The middle is empty.</strong> No single dataset has values + disputes + nature together. Combining them for one case is part of my contribution.</div>
+        <div class="gapnote"><strong>The middle is my study.</strong> No dataset has people’s red lines, a proxy’s moves and their challenges together. Collecting that in Orbit Accord is part of my contribution.</div>
       </div>
     </div>
   </section>
@@ -268,19 +256,18 @@
 
 <script>
 const ds = [
-  { id: "gps", n: "Global Preference Survey", x: 180, y: 170, where: "What people value", what: "80K people, 76 countries: risk, patience, trust, altruism", use: "The baseline Chen et al. used", access: "Free (briq)" },
-  { id: "goqa", n: "GlobalOpinionQA", x: 180, y: 205, where: "What people value", what: "Global poll questions ready for testing AI", use: "Check proxy views against real opinion", access: "Free on Hugging Face", url: "https://huggingface.co/datasets/Anthropic/llm_global_opinions" },
-  { id: "twin", n: "Twin-2K-500", x: 180, y: 240, where: "What people value", what: "2,058 people each answered 500+ questions", use: "Proxy grounding ladder (RQ2)", access: "Free", url: "https://huggingface.co/datasets/krajavi3/Twin-2K-500" },
-  { id: "jgss", n: "JGSS (Japan)", x: 180, y: 275, where: "What people value", what: "Japanese General Social Survey", use: "Japan cases", access: "Free, registration" },
-  { id: "cdp", n: "Council Data Project", x: 580, y: 170, where: "Real disputes", what: "City council meetings as searchable text", use: "Public testimony for proxies", access: "Free, open source", url: "https://civictech.guide/projects/council-data-project" },
-  { id: "court", n: "CourtListener", x: 580, y: 205, where: "Real disputes", what: "US court cases and filings", use: "Lawsuit text (e.g. Memphis)", access: "Free API", url: "https://www.courtlistener.com" },
-  { id: "regs", n: "Public comments", x: 580, y: 240, where: "Real disputes", what: "Regulations.gov (US) + e-Gov (Japan) comments on rules", use: "What people actually said", access: "Free API" },
-  { id: "dcw", n: "Data Center Watch", x: 580, y: 275, where: "Real disputes", what: "Data-centre projects blocked or delayed", use: "Picking cases", access: "Free reports", url: "https://www.datacenterwatch.org/q3-q4-2025" },
-  { id: "wvs", n: "World Values Survey", x: 250, y: 385, where: "Values ∩ Nature & culture", what: "Values and beliefs in ~100 countries, incl. Japan", use: "Culture and red lines", access: "Free", url: "https://www.worldvaluessurvey.org" },
-  { id: "issp", n: "ISSP Environment", x: 250, y: 420, where: "Values ∩ Nature & culture", what: "Attitudes to nature across countries", use: "The nature stakeholder", access: "Free (GESIS)" },
-  { id: "mm", n: "Moral Machine", x: 250, y: 455, where: "Values ∩ Nature & culture", what: "Millions of moral choices, 200+ countries", use: "Red lines and culture", access: "Free (OSF)" },
-  { id: "ej", n: "EJAtlas", x: 510, y: 395, where: "Disputes ∩ Nature & culture", what: "4,000+ coded fights between companies and communities", use: "Absent stakeholders and outcomes", access: "Free online; bulk on request", url: "https://ejatlas.org" },
-  { id: "sabin", n: "Sabin Center", x: 510, y: 430, where: "Disputes ∩ Nature & culture", what: "2,700+ climate lawsuits, some Rights of Nature", use: "Legal red lines", access: "Free", url: "https://www.adaptationclearinghouse.org/resources/sabin-center-climate-litigation-database.html" }
+  { id: "goqa", n: "GlobalOpinionQA", x: 180, y: 185, where: "What citizens value", what: "Global poll questions ready for testing AI", use: "Seed each country's citizens", access: "Free on Hugging Face", url: "https://huggingface.co/datasets/Anthropic/llm_global_opinions" },
+  { id: "wvs", n: "World Values Survey", x: 180, y: 220, where: "What citizens value", what: "Values and beliefs in ~100 countries", use: "Country red lines", access: "Free", url: "https://www.worldvaluessurvey.org" },
+  { id: "gps", n: "Global Preference Survey", x: 180, y: 255, where: "What citizens value", what: "80K people, 76 countries: risk, patience, trust", use: "How cautious each country is", access: "Free (briq)" },
+  { id: "jgss", n: "JGSS (Japan)", x: 180, y: 290, where: "What citizens value", what: "Japanese General Social Survey", use: "Japan's citizens", access: "Free, registration" },
+  { id: "pew", n: "Pew: views of AI", x: 380, y: 150, where: "Values ∩ Countries & AI", what: "How people in many countries see AI", use: "Citizens' AI red lines", access: "Free", url: "https://www.pewresearch.org/global/" },
+  { id: "orbit", n: "Orbit Accord data", x: 580, y: 185, where: "Countries & AI", what: "Supply-chain shares, country priorities, law windows", use: "The game's scores (RQ1)", access: "Mine, open", url: "https://tubaali.github.io/middle-powers-hackathon/" },
+  { id: "epoch", n: "Epoch AI trends", x: 580, y: 220, where: "Countries & AI", what: "Measured trends in AI compute and models", use: "The game's world outlook", access: "Free", url: "https://epoch.ai/trends" },
+  { id: "metr", n: "METR task horizons", x: 580, y: 255, where: "Countries & AI", what: "How long a task AI agents can finish", use: "How capable delegates are", access: "Free", url: "https://metr.org/blog/2026-01-29-time-horizon-1-1/" },
+  { id: "oecd", n: "OECD.AI policies", x: 580, y: 290, where: "Countries & AI", what: "AI policies by country", use: "What each country can sign", access: "Free", url: "https://oecd.ai" },
+  { id: "stake", n: "LLM-Stakeholders game", x: 380, y: 545, where: "Negotiation games", what: "Multi-party deal with scores for each party", use: "Check my Pareto method", access: "Free (GitHub)", url: "https://arxiv.org/abs/2309.17234" },
+  { id: "dond", n: "Deal or No Deal", x: 380, y: 580, where: "Negotiation games", what: "5,808 human negotiations with item values", use: "Simple baseline", access: "Free (GitHub)", url: "https://github.com/facebookresearch/end-to-end-negotiator" },
+  { id: "casino", n: "CaSiNo", x: 380, y: 615, where: "Negotiation games", what: "1,030 campsite negotiations with priorities", use: "Red lines in talks", access: "Free (GitHub)", url: "https://github.com/kushalchawla/CaSiNo" }
 ];
 const layer = document.getElementById("dsLayer");
 const NS = "http://www.w3.org/2000/svg";
@@ -305,7 +292,7 @@ function show(id) {
 }
 const groups = [...new Set(ds.map(d => d.where))];
 document.getElementById("list").innerHTML = groups.map(g => `<h4>${g}</h4>` + ds.filter(d => d.where === g).map(d => `<button onclick="show('${d.id}')">${d.n}</button>`).join("")).join("");
-show("ej");
+show("orbit");
 </script>
 </body>
 </html>

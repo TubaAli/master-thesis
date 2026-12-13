@@ -73,6 +73,7 @@
   .tl .d { width: 42px; height: 42px; margin: 0 auto 10px; border-radius: 50%; border: 3px solid var(--murasaki); background: var(--surface); display: grid; place-items: center;
            font-family: Outfit, sans-serif; font-weight: 700; color: var(--head); }
   .tl .x b { text-decoration: line-through; }
+  .tl.n9 div { width: 112px; font-size: 14px; }
   .tl .now .d { background: var(--murasaki); color: var(--cream); }
   .tl small { display: block; color: var(--muted); font-size: 13px; margin-bottom: 4px; }
   .tl b { color: var(--head); font-family: Outfit, sans-serif; font-weight: 600; }
@@ -103,7 +104,7 @@
   <section class="slide lattice">
     <div class="ring"></div>
     <div class="fill" style="position:relative">
-      <p class="kicker">Master's thesis · v2.4</p>
+      <p class="kicker">Master's thesis · v3</p>
       <h1>Proxies for Absent Stakeholders in Agentic Economies</h1>
       <div class="bar"></div>
       <p class="meta">Tuba Ali · Graduate School of Design &amp; Science, Chiba Institute of Technology</p>
@@ -114,47 +115,45 @@
   <section class="slide">
     <p class="kicker">It's already happening</p>
     <div class="fill">
-      <p class="big">We are starting to let AI agents <b>buy</b>, <b>lend</b> and <b>negotiate</b> for us.</p>
+      <p class="big">We are starting to let AI agents <b>negotiate</b> for us.</p>
       <div class="bar"></div>
-      <p class="lead">Every deal is a trade-off. Some of those trade-offs touch things that <b>can't speak for themselves</b>.</p>
+      <p class="lead">But the people they speak for <b>aren't in the room</b>.</p>
     </div>
   </section>
 
   <!-- 3 Who is missing -->
   <section class="slide">
     <p class="kicker">The problem</p>
-    <h2>When two agents make a deal, who is missing from the table?</h2>
-    <div class="grid g4">
-      <div class="card"><span class="emo">🌳</span><h3>Nature</h3>Ecosystems, water, species</div>
-      <div class="card"><span class="emo">🏘️</span><h3>Local communities</h3>Residents, neighbourhood ties</div>
-      <div class="card"><span class="emo">⛩️</span><h3>Cultural traditions</h3>Sacred sites, festivals, crafts</div>
-      <div class="card"><span class="emo">👶</span><h3>Future generations</h3>People not yet born</div>
+    <h2>When AI agents make a deal, who is missing from the table?</h2>
+    <div class="grid g3">
+      <div class="card"><span class="emo">🧑‍🤝‍🧑</span><h3>The people it's for</h3>The deal is made in their name, but they don't sit at the table.</div>
+      <div class="card"><span class="emo">🙈</span><h3>They can't see it</h3>What was given away is hidden inside the talks.</div>
+      <div class="card"><span class="emo">🐌</span><h3>Small steps add up</h3>Each concession looks tiny. Together they cross a red line.</div>
     </div>
     <p class="lead" style="margin-top:28px;max-width:none">I call them <b>absent stakeholders</b>: affected by the deal, but with no seat.</p>
   </section>
 
-  <!-- 4 Real example -->
+  <!-- 4 Testbed -->
   <section class="slide">
-    <p class="kicker">A real example</p>
-    <h2>Data centres: planned first, fought later</h2>
+    <p class="kicker">My testbed</p>
+    <h2>Orbit Accord: 8 months to an AI-safety accord</h2>
     <div class="grid g3">
-      <div class="card"><span class="tag">US</span><div class="stat" style="margin:14px 0 8px">$64–156B</div>of US data-centre projects blocked or delayed by local opposition, 2024–25</div>
-      <div class="card"><span class="tag">Memphis</span><h3>Moratorium fight</h3>Council meetings with protests over xAI's data centres: power, water, air, noise</div>
-      <div class="card"><span class="tag">Inzai, Japan</span><h3>Residents sued</h3>Over noise, heat and fuel stored next to their homes</div>
+      <div class="card"><span class="emo">🌍</span><h3>11 country groups</h3>US, China, Japan, EU, Gulf, producer countries… each with real priorities and red lines</div>
+      <div class="card"><span class="emo">🤝</span><h3>Build an accord</h3>Trust, supply-chain leverage and law windows decide who joins</div>
+      <div class="card dark"><span class="emo">📊</span><h3>Every option is scored</h3>So I can compute which deals are best for everyone</div>
     </div>
-    <p class="lead" style="margin-top:28px;max-width:none">Conflict is a <b>lose-lose</b>: companies lose time and money, communities lose trust.</p>
-    <p class="src">Sources: Data Center Watch (industry-funded); local news, Oct 2026; Nikkei / Japan Times</p>
+    <p class="lead" style="margin-top:28px;max-width:none">Built at the AI Middle Powers Hackathon. <a href="https://tubaali.github.io/middle-powers-hackathon/game/orbit.html" target="_blank" rel="noopener">Play it →</a></p>
   </section>
 
   <!-- 5 Why AI won't fix it alone -->
   <section class="slide">
     <p class="kicker">Why AI won't fix this by itself</p>
-    <h2>AI knows the facts, but doesn't care like people do</h2>
+    <h2>AI doesn't weigh things the way people do</h2>
     <div class="grid g2">
-      <div class="card"><span class="tag">My APS research</span><div class="stat" style="margin:14px 0 8px">0.64</div>gap between AI and humans on <b>care</b>, while AI matches humans on facts (7 of 8 models)</div>
-      <div class="card"><span class="tag">Chen et al., Nature Human Behaviour 2026</span><div class="stat" style="margin:14px 0 8px">48%</div>AI personas got <b>cultural</b> patterns right only about half the time, a coin flip, and did worse in less-connected countries</div>
+      <div class="card"><span class="tag">My care research</span><div class="stat" style="margin:14px 0 8px">9 of 10</div>AI models decide what to protect mostly by whether it can <b>feel</b>. People use more reasons.</div>
+      <div class="card"><span class="tag">Chen et al., Nature Human Behaviour 2026</span><div class="stat" style="margin:14px 0 8px">48%</div>AI personas got <b>cultural</b> patterns right only about half the time, a coin flip</div>
     </div>
-    <p class="lead" style="margin-top:28px;max-width:none">The people most likely to be left out are the ones AI understands least.</p>
+    <p class="lead" style="margin-top:28px;max-width:none">So a proxy can quietly <b>drift</b> from the people it speaks for.</p>
   </section>
 
   <!-- 6 The idea -->
@@ -162,9 +161,9 @@
     <div class="ring"></div>
     <p class="kicker" style="position:relative">My idea</p>
     <div class="fill" style="position:relative">
-      <p class="big" style="max-width:24ch">Give absent stakeholders a seat, through a <b>proxy agent</b> that speaks for them in the deal.</p>
+      <p class="big" style="max-width:24ch">A <b>proxy agent</b> speaks for the people who aren't in the room, and they can <b>check and challenge</b> it.</p>
       <div class="bar"></div>
-      <div class="chips"><span class="chip">🏢 Company agent</span><span class="arr">⇄</span><span class="chip">🏛️ Town agent</span><span class="arr">⇄</span><span class="chip dark">🛡️ Proxy agent</span></div>
+      <div class="chips"><span class="chip">🌍 Other countries' agents</span><span class="arr">⇄</span><span class="chip dark">🛡️ Proxy for citizens</span><span class="arr">⇠</span><span class="chip">✋ Citizens challenge</span></div>
       <p class="lead" style="margin-top:24px">The proxy <b>informs</b> real consultation. It never <b>replaces</b> it.</p>
     </div>
   </section>
@@ -177,8 +176,8 @@
       <svg viewBox="0 0 420 300" width="460" aria-label="Pareto frontier: a dominated deal moves to the frontier with a proxy">
         <line x1="40" y1="260" x2="400" y2="260" stroke="#5C1142" stroke-width="2"/>
         <line x1="40" y1="260" x2="40" y2="20" stroke="#5C1142" stroke-width="2"/>
-        <text x="220" y="292" font-size="16" fill="#5F4C5B" text-anchor="middle">Good for the company →</text>
-        <text x="18" y="140" font-size="16" fill="#5F4C5B" text-anchor="middle" transform="rotate(-90 18 140)">Good for the community →</text>
+        <text x="220" y="292" font-size="16" fill="#5F4C5B" text-anchor="middle">Good for my country →</text>
+        <text x="18" y="140" font-size="16" fill="#5F4C5B" text-anchor="middle" transform="rotate(-90 18 140)">Good for the others →</text>
         <path d="M60 45 Q 250 50 370 245" fill="none" stroke="#5C1142" stroke-width="4"/>
         <text x="250" y="42" font-size="16" fill="#5C1142" font-weight="700">Pareto frontier</text>
         <circle cx="140" cy="200" r="11" fill="#FBF3EC" stroke="#5C1142" stroke-width="3"/>
@@ -200,31 +199,44 @@
     <p class="kicker">Research questions</p>
     <h2>Four questions</h2>
     <div class="grid g2">
-      <div class="card tip" tabindex="0"><span class="tag">RQ1 · Pareto</span> <span class="info">ⓘ how?</span><h3>Do proxies move deals toward the frontier?</h3>Compared with no representation and with today's practice
-        <div class="tipbox"><b>How do we know?</b><br>In the simulation, deals come from a fixed menu (site, water, tax…). We score every option for each side. Options no other option beats for everyone = the frontier. Then we check: did the agents' deal land on it, or below it (lose-lose)?</div></div>
-      <div class="card"><span class="tag">RQ2 · Fidelity</span><h3>Does the proxy see things like the people it represents?</h3>Red lines, beliefs, how it updates, and whether people notice drift</div>
-      <div class="card"><span class="tag">RQ3 · Control &amp; capture</span><h3>Who steers the proxy?</h3>Can deception or capture push the deal off the frontier?</div>
-      <div class="card"><span class="tag">RQ4 · Human flourishing</span><h3>Do people feel more heard, or replaced?</h3>A small pilot survey</div>
+      <div class="card tip" tabindex="0"><span class="tag">RQ1 · Pareto</span> <span class="info">ⓘ how?</span><h3>Do proxies move the accord toward the frontier?</h3>No one speaks for citizens → a human minister → an AI proxy
+        <div class="tipbox"><b>How do we know?</b><br>In Orbit Accord every accord option already has a score for each country (safety goals, supply, trust). Options no other option beats for everyone = the frontier. Then we check: did the agents' deal land on it, or below it (lose-lose)?</div></div>
+      <div class="card"><span class="tag">RQ2 · Drift &amp; push-back</span><h3>Do people notice when their proxy drifts, and challenge it?</h3>Small or large drift, gradual or sudden</div>
+      <div class="card"><span class="tag">RQ3 · Capture</span><h3>If a rival pushes the proxy, does anyone catch it?</h3>Does the deal slide off the frontier?</div>
+      <div class="card"><span class="tag">RQ4 · Feeling heard</span><h3>Do people feel represented, or replaced?</h3>Measured in the same study</div>
     </div>
   </section>
 
-  <!-- 9 Method -->
+  <!-- 9 The study -->
   <section class="slide">
     <p class="kicker">How I'll test it</p>
-    <h2>From a real dispute to a measured deal</h2>
+    <h2>One online study, four steps</h2>
     <div class="flow">
-      <div class="card"><span class="n">1</span><h3>Pick a case</h3>Real dispute + what people actually said</div>
+      <div class="card"><span class="n">1</span><h3>Set red lines</h3>You play a citizen: what must your country never give away?</div>
       <span class="to">→</span>
-      <div class="card"><span class="n">2</span><h3>Build proxies</h3>Demographics → real testimony → + human correction</div>
+      <div class="card"><span class="n">2</span><h3>Proxy negotiates</h3>An AI proxy bargains for you over 8 months</div>
       <span class="to">→</span>
-      <div class="card"><span class="n">3</span><h3>Simulate</h3>No representation → today's practice → proxy agents</div>
+      <div class="card"><span class="n">3</span><h3>It drifts</h3>Sometimes slowly, sometimes suddenly. Sometimes a rival pushes it.</div>
       <span class="to">→</span>
-      <div class="card"><span class="n">4</span><h3>Measure</h3>Lose-lose rate, fidelity, capture, feeling heard</div>
+      <div class="card"><span class="n">4</span><h3>Notice &amp; challenge</h3>Do you spot it? When? Do you hit Challenge?</div>
     </div>
-    <p class="lead" style="margin-top:30px;max-width:none">Each step uses one level of grounding or representation, so I can see what actually helps.</p>
+    <p class="lead" style="margin-top:30px;max-width:none">~150 people online · 25 min · pilot of 20 first · pre-registered.</p>
   </section>
 
-  <!-- 10 Agent traits -->
+  <!-- 10 Conditions -->
+  <section class="slide">
+    <p class="kicker">What changes</p>
+    <h2>Same game, different drift, with or without a log</h2>
+    <div class="grid g2">
+      <div class="card"><h3>Everyone sees</h3>
+        <div class="chips" style="margin-top:10px"><span class="chip">No drift</span><span class="chip">Small</span><span class="chip">Large</span></div>
+        <div class="chips" style="margin-top:10px"><span class="chip">Gradual</span><span class="chip">Sudden</span><span class="chip dark">Captured by a rival</span></div></div>
+      <div class="card dark"><h3>Half get an accord log</h3>Shows where the proxy crossed your red lines, with a <b>Challenge</b> button. Then you see other citizens' challenges.</div>
+    </div>
+    <p class="lead" style="margin-top:28px;max-width:none">I measure: did you notice, how fast, did you challenge, and does your trust match what the proxy really did?</p>
+  </section>
+
+  <!-- 11 Agent traits -->
   <section class="slide">
     <p class="kicker">Agent design</p>
     <h2>Real people aren't perfectly rational, so neither are my agents</h2>
@@ -237,55 +249,41 @@
     <p class="lead" style="margin-top:28px;max-width:none">Each trait is a dial I can turn in the simulation.</p>
   </section>
 
-  <!-- 11 What's new -->
+  <!-- 12 What's new -->
   <section class="slide">
     <p class="kicker">Past research vs. my gap</p>
     <h2>What's new here?</h2>
     <div class="grid g4">
-      <div class="card dark"><span class="tag">RQ1 · Fully new</span><h3>Scoring outsiders</h3>No study scores the parties outside the deal.</div>
-      <div class="card"><span class="tag">RQ2 · New setting</span><h3>Grounded proxy</h3>AI-vs-human checks exist, but not for a proxy in a deal built from real testimony.</div>
-      <div class="card"><span class="tag">RQ3 · New setting</span><h3>Capturing an outsider's proxy</h3>Hijacking tests exist, but not for a proxy speaking for outsiders.</div>
+      <div class="card dark"><span class="tag">RQ1 · Fully new</span><h3>Scoring outsiders</h3>No study scores the people outside the deal.</div>
+      <div class="card dark"><span class="tag">RQ2 · Fully new</span><h3>Spotting drift</h3>No study tests whether people spot an AI proxy slowly drifting.</div>
+      <div class="card"><span class="tag">RQ3 · New setting</span><h3>Capturing a proxy</h3>Hijacking tests exist, but not for a proxy speaking for citizens.</div>
       <div class="card"><span class="tag">RQ4 · New setting</span><h3>Acting, not writing</h3>Feeling represented is tested for AI statements, not AI that acts for you.</div>
     </div>
-    <p class="lead" style="margin-top:28px;max-width:none">RQ2–4 borrow tested methods. <b>RQ1 is the headline.</b></p>
-    <p class="src">Built on: GovSim, Faithful Delegates, Chen 2026, Park 2024, AgoraBench, Habermas Machine, Generative Social Choice</p>
+    <p class="src">Built on: GovSim, Faithful Delegates, FeedVis, Invisible Saboteurs, AgoraBench, Habermas Machine, Contestable AI by Design</p>
   </section>
 
-  <!-- 12 Data -->
+  <!-- 13 Data -->
   <section class="slide">
     <p class="kicker">Data</p>
-    <h2>Three kinds of data, and none has all three</h2>
+    <h2>Three kinds of data, and my study fills the middle</h2>
     <div class="row" style="flex:1">
-      <svg viewBox="0 0 420 380" width="430" aria-label="Venn of three data types with an empty middle">
+      <svg viewBox="0 0 420 380" width="430" aria-label="Venn of three data types; the middle is my study">
         <circle cx="160" cy="140" r="115" fill="#DDC8EE" fill-opacity=".5" stroke="#5C1142" stroke-width="2"/>
         <circle cx="260" cy="140" r="115" fill="#F1E7F6" fill-opacity=".7" stroke="#5C1142" stroke-width="2"/>
         <circle cx="210" cy="230" r="115" fill="#EBDDF3" fill-opacity=".6" stroke="#5C1142" stroke-width="2"/>
         <text x="110" y="120" text-anchor="middle" font-size="17" font-weight="700" fill="#5C1142">Values</text>
-        <text x="310" y="120" text-anchor="middle" font-size="17" font-weight="700" fill="#5C1142">Disputes</text>
-        <text x="210" y="300" text-anchor="middle" font-size="17" font-weight="700" fill="#5C1142">Nature &amp; culture</text>
-        <circle cx="210" cy="172" r="16" fill="#FFFBF7" stroke="#5C1142" stroke-dasharray="4 3"/>
-        <text x="210" y="178" text-anchor="middle" font-size="16" font-weight="700" fill="#5C1142">?</text>
+        <text x="310" y="120" text-anchor="middle" font-size="17" font-weight="700" fill="#5C1142">Countries</text>
+        <text x="210" y="300" text-anchor="middle" font-size="17" font-weight="700" fill="#5C1142">Negotiations</text>
+        <circle cx="210" cy="172" r="16" fill="#5C1142"/>
+        <text x="210" y="178" text-anchor="middle" font-size="15" font-weight="700" fill="#FBF3EC">me</text>
       </svg>
       <div class="grid" style="gap:14px">
-        <div class="card"><b>Values:</b> Global Preference Survey, World Values Survey, Twin-2K-500</div>
-        <div class="card"><b>Disputes:</b> council meetings, court filings, public comments</div>
-        <div class="card"><b>Nature &amp; culture:</b> EJAtlas, Rights of Nature cases, ISSP</div>
+        <div class="card"><b>Values:</b> World Values Survey, GlobalOpinionQA, Pew views of AI</div>
+        <div class="card"><b>Countries &amp; AI:</b> Orbit Accord data, Epoch AI trends, OECD.AI</div>
+        <div class="card"><b>Negotiations:</b> LLM-Stakeholders game, Deal or No Deal, CaSiNo</div>
       </div>
     </div>
-    <p class="lead" style="max-width:none">Combining them for one case is part of my contribution.</p>
-  </section>
-
-  <!-- 13 Use cases -->
-  <section class="slide">
-    <p class="kicker">Where to start</p>
-    <h2>Four candidate cases: help me choose</h2>
-    <div class="grid g4">
-      <div class="card"><span class="emo">🏭</span><h3>Data-centre siting</h3>Memphis + Inzai. Highest buzz, lots of testimony.</div>
-      <div class="card"><span class="emo">⛩️</span><h3>Overtourism</h3>Kyoto / Kamakura. Strongest tradition angle.</div>
-      <div class="card"><span class="emo">🏦</span><h3>AI lending</h3>Loans that ignore harm to third parties. FinTech fit.</div>
-      <div class="card"><span class="emo">🦋</span><h3>Biodiversity credits</h3>A brand-new, contested nature market.</div>
-    </div>
-    <p class="lead" style="margin-top:28px;max-width:none">Vote with a 👍 on the <a href="master-thesis.html">thesis page</a>.</p>
+    <p class="lead" style="max-width:none">No dataset has red lines + a proxy's moves + challenges together. My study collects it.</p>
   </section>
 
   <!-- 14 Scope & risks -->
@@ -293,13 +291,13 @@
     <p class="kicker">Keeping it doable</p>
     <h2>Scope and risks</h2>
     <div class="grid g2">
-      <div class="card"><h3>In the thesis</h3>RQ1–4 in simulation (RQ4 as a pilot) · deception + capture · 3 core traits · 1 use case</div>
+      <div class="card"><h3>In the thesis</h3>RQ1 simulation in Orbit Accord · RQ2–4 in one online study · deception + capture</div>
       <div class="card"><h3>After the thesis</h3>Collusion · biases &amp; emotion · other cases · proxy certification · startup</div>
     </div>
     <div class="chips" style="margin-top:26px">
-      <span class="chip">⚖️ People disagree → measure the spread of views</span>
-      <span class="chip">🧍 Weak baseline → measure today's practice</span>
-      <span class="chip">🏛️ Who appoints a proxy?</span>
+      <span class="chip">🎲 Made-up story → real data, your own red lines</span>
+      <span class="chip">🧍 Weak baseline → compare with a human minister</span>
+      <span class="chip">👀 Told to look → no-drift rounds count false alarms</span>
       <span class="chip">🧼 Consent-washing → inform, never replace</span>
     </div>
   </section>
@@ -307,30 +305,31 @@
   <!-- 15 Why it matters -->
   <section class="slide">
     <p class="kicker">Why it matters</p>
-    <h2>A win-win for everyone at the table, and those who aren't</h2>
+    <h2>Agents we can trust to speak for us, and check when they don't</h2>
     <div class="grid g3">
-      <div class="card"><span class="emo">🧪</span><h3>AI labs</h3>A benchmark for lose-lose deals, deception and capture (AI safety)</div>
+      <div class="card"><span class="emo">🧪</span><h3>AI labs</h3>A benchmark for lose-lose deals, drift and capture (AI safety)</div>
       <div class="card"><span class="emo">🏛️</span><h3>Policymakers</h3>Evidence for certifying proxies and the standing to give them</div>
-      <div class="card"><span class="emo">🏢</span><h3>Firms &amp; founders</h3>Fewer disputes, TNFD evidence, a proxy-layer product</div>
+      <div class="card"><span class="emo">✏️</span><h3>Designers</h3>How to make AI agents people can see, check and challenge</div>
     </div>
-    <div class="card dark" style="margin-top:24px"><b>What I want to be an expert in:</b> designing and evaluating AI agents that represent absent stakeholders, so deals work for both business and society.</div>
+    <div class="card dark" style="margin-top:24px"><b>Goal:</b> a published research paper at CHI or CSCW.</div>
   </section>
 
   <!-- 16 Journey -->
   <section class="slide">
     <p class="kicker">How I got here</p>
-    <h2>Eight stops to this direction</h2>
-    <div class="tl">
+    <h2>Nine stops to this direction</h2>
+    <div class="tl n9">
       <div class="x"><span class="d">1</span><small>May 2026</small><b>Community economies</b></div>
       <div><span class="d">2</span><small>Apr–Jun</small><b>Self-discovery</b></div>
       <div class="x"><span class="d">3</span><small>Jul–Aug</small><b>Ecocentric agent societies</b></div>
       <div><span class="d">4</span><small>Sep</small><b>APS: who matters to AI</b></div>
-      <div><span class="d">5</span><small>Oct</small><b>Four novel options</b></div>
-      <div><span class="d">6</span><small>Oct</small><b>Voiceless stakeholders</b></div>
-      <div><span class="d">7</span><small>Oct</small><b>Proxies for the absent</b></div>
-      <div class="now"><span class="d">8</span><small>17 Oct</small><b>Advisor: Pareto framing</b></div>
+      <div><span class="d">5</span><small>Oct</small><b>Proxies for the absent</b></div>
+      <div><span class="d">6</span><small>17 Oct</small><b>Advisor: Pareto framing</b></div>
+      <div><span class="d">7</span><small>Nov</small><b>Hackathon: Orbit Accord</b></div>
+      <div><span class="d">8</span><small>Nov</small><b>Care paper submitted</b></div>
+      <div class="now"><span class="d">9</span><small>13 Dec</small><b>Orbit Accord + drift study</b></div>
     </div>
-    <p class="lead" style="margin-top:40px;max-width:none">Dropped: too broad (1) and a crowded field (3). Kept: AI values → proxies → Pareto.</p>
+    <p class="lead" style="margin-top:40px;max-width:none">Dropped: too broad (1) and a crowded field (3). Kept: AI values → proxies → Pareto → drift.</p>
   </section>
 
   <!-- 17 Close -->
@@ -338,10 +337,10 @@
     <div class="ring"></div>
     <div class="fill" style="position:relative">
       <p class="kicker">Next</p>
-      <p class="big" style="max-width:22ch">Pick the first case → build the proxies → run the first simulation.</p>
+      <p class="big" style="max-width:22ch">Build AI delegates in Orbit Accord → pilot with 20 people → run the study.</p>
       <div class="bar"></div>
-      <p class="quote">Thank you. Which case would you choose?</p>
-      <p class="meta" style="margin-top:18px">tubaali.github.io/master-thesis</p>
+      <p class="quote">Thank you. Questions?</p>
+      <p class="meta" style="margin-top:18px">Later: proxies for nature, trees and future generations · tubaali.github.io/master-thesis</p>
     </div>
   </section>
 
