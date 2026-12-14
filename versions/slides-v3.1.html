@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thesis Slides</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #FBF3EC; --lilac: #DDC8EE; --lilac-tint: #F1E7F6; --murasaki: #5C1142;
+    --surface: #FFFBF7; --soft: var(--lilac-tint); --text: #5F4C5B; --muted: #8A7586; --head: var(--murasaki); --line: #EADFEC;
+    --lattice: rgba(92, 17, 66, .06);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #E9DDF0; color: var(--text); font-family: "DM Sans", system-ui, sans-serif; }
+  h1, h2, h3, h4, b.o, button { font-family: Outfit, "DM Sans", sans-serif; }
+  a { color: var(--head); }
+
+  /* 16:9 stage scaled to fit */
+  #stage { position: fixed; width: 1280px; height: 720px; left: 50%; top: 50%; transform-origin: center center; }
+  .slide { position: absolute; inset: 0; background: var(--cream); border-radius: 18px; box-shadow: 0 20px 60px rgba(92,17,66,.18);
+           padding: 64px 80px; display: none; flex-direction: column; overflow: hidden; }
+  .slide.on { display: flex; animation: in .35s ease; }
+  @keyframes in { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .slide.on { animation: none; } }
+  .lattice { background-color: var(--soft);
+    background-image: linear-gradient(var(--lattice) 1px, transparent 1px), linear-gradient(90deg, var(--lattice) 1px, transparent 1px),
+      linear-gradient(45deg, transparent 48%, var(--lattice) 49%, var(--lattice) 51%, transparent 52%),
+      linear-gradient(-45deg, transparent 48%, var(--lattice) 49%, var(--lattice) 51%, transparent 52%);
+    background-size: 32px 32px; }
+  .ring { position: absolute; width: 360px; height: 360px; border-radius: 50%; border: 28px solid var(--lilac); right: -90px; top: -110px; }
+  .kicker { font-family: Outfit, sans-serif; font-size: 16px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 0 0 14px; }
+  h1 { font-size: 64px; line-height: 1.04; color: var(--head); margin: 0; max-width: 15ch; }
+  h2 { font-size: 46px; line-height: 1.1; color: var(--head); margin: 0 0 28px; max-width: 22ch; }
+  .lead { font-size: 26px; line-height: 1.45; max-width: 30ch; margin: 0; }
+  .big { font-size: 34px; line-height: 1.35; color: var(--head); font-weight: 500; max-width: 26ch; margin: 0; }
+  .bar { width: 90px; height: 8px; background: var(--murasaki); margin: 26px 0; }
+  .meta { color: var(--muted); font-size: 18px; }
+  .fill { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+  .grid { display: grid; gap: 20px; }
+  .g2 { grid-template-columns: 1fr 1fr; } .g3 { grid-template-columns: repeat(3, 1fr); } .g4 { grid-template-columns: repeat(4, 1fr); }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 22px 24px; font-size: 19px; line-height: 1.4; }
+  .card.dark { background: var(--murasaki); color: var(--cream); border-color: var(--murasaki); }
+  .card.dark b, .card.dark h3 { color: var(--cream); }
+  .card h3 { font-size: 24px; color: var(--head); margin: 6px 0 8px; }
+  .card .emo { font-size: 44px; line-height: 1; }
+  .card b { color: var(--head); }
+  .tag { display: inline-block; font-family: Outfit, sans-serif; font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+         padding: 3px 12px; border-radius: 999px; background: var(--lilac); color: var(--head); }
+  .card.dark .tag { background: var(--cream); }
+  .stat { font-family: Outfit, sans-serif; font-size: 72px; font-weight: 700; color: var(--head); line-height: 1; }
+  .src { position: absolute; left: 80px; bottom: 30px; font-size: 13px; color: var(--muted); }
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .chip { font-size: 18px; font-weight: 600; color: var(--head); background: var(--soft); border: 1px solid var(--lilac); padding: 6px 16px; border-radius: 999px; }
+  .chip.dark { background: var(--murasaki); color: var(--cream); border-color: var(--murasaki); }
+  .arr { color: var(--muted); font-size: 22px; }
+  .row { display: flex; gap: 40px; align-items: center; }
+  .quote { font-size: 30px; color: var(--head); font-weight: 600; font-family: Outfit, sans-serif; line-height: 1.3; }
+  table { border-collapse: collapse; width: 100%; font-size: 19px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+  th, td { text-align: left; padding: 13px 18px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { background: var(--soft); color: var(--head); font-size: 15px; letter-spacing: .04em; text-transform: uppercase; }
+  td:first-child { font-family: Outfit, sans-serif; font-weight: 700; color: var(--head); white-space: nowrap; }
+  tr:last-child td { border-bottom: 0; }
+  .flow { display: flex; align-items: stretch; gap: 14px; }
+  .flow .card { flex: 1; font-size: 17px; }
+  .flow .card .n { width: 34px; height: 34px; border-radius: 50%; background: var(--murasaki); color: var(--cream); display: grid; place-items: center; font-family: Outfit, sans-serif; font-weight: 700; }
+  .flow .to { align-self: center; color: var(--murasaki); font-size: 28px; }
+  .tl { display: flex; justify-content: space-between; position: relative; margin-top: 30px; }
+  .tl::before { content: ""; position: absolute; left: 20px; right: 20px; top: 20px; height: 3px; background: var(--lilac); }
+  .tl div { position: relative; width: 130px; text-align: center; font-size: 15px; line-height: 1.3; }
+  .tl .d { width: 42px; height: 42px; margin: 0 auto 10px; border-radius: 50%; border: 3px solid var(--murasaki); background: var(--surface); display: grid; place-items: center;
+           font-family: Outfit, sans-serif; font-weight: 700; color: var(--head); }
+  .tl .x b { text-decoration: line-through; }
+  .why { display: grid; gap: 12px; }
+  .why div { display: grid; grid-template-columns: 210px 1fr 250px; align-items: center; gap: 14px; font-size: 18px; }
+  .why b { font-family: Outfit, sans-serif; color: var(--head); }
+  .why em { font-style: normal; color: var(--muted); font-size: 16px; }
+  .meter { height: 14px; background: var(--soft); border-radius: 999px; overflow: hidden; display: block; }
+  .meter i { display: block; height: 100%; background: var(--murasaki); border-radius: 999px; }
+  .tl .now .d { background: var(--murasaki); color: var(--cream); }
+  .tl small { display: block; color: var(--muted); font-size: 13px; margin-bottom: 4px; }
+  .tl b { color: var(--head); font-family: Outfit, sans-serif; font-weight: 600; }
+
+  .tip { position: relative; cursor: help; }
+  .tip .info { font-size: 14px; font-weight: 600; color: var(--muted); }
+  .tipbox { position: absolute; left: 16px; right: 16px; top: calc(100% - 10px); z-index: 3; background: var(--murasaki); color: var(--cream);
+            border-radius: 14px; padding: 16px 18px; font-size: 17px; line-height: 1.45; box-shadow: 0 16px 40px rgba(92,17,66,.3);
+            opacity: 0; pointer-events: none; transform: translateY(6px); transition: opacity .15s, transform .15s; }
+  .tipbox b { color: var(--cream); font-family: Outfit, sans-serif; }
+  .tip:hover .tipbox, .tip:focus .tipbox, .tip.open .tipbox { opacity: 1; transform: none; }
+  /* Controls */
+  .ctrl { position: fixed; left: 0; right: 0; bottom: 0; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 10px; z-index: 5; }
+  .ctrl button, .ctrl a { border: 2px solid var(--murasaki); background: var(--surface); color: var(--head); font-weight: 600; font-size: 14px; padding: 6px 14px;
+                         border-radius: 999px; cursor: pointer; text-decoration: none; font-family: Outfit, sans-serif; }
+  .ctrl .pg { font-family: Outfit, sans-serif; color: var(--head); font-weight: 600; min-width: 70px; text-align: center; }
+  .progress { position: fixed; left: 0; top: 0; height: 5px; background: var(--murasaki); transition: width .3s; z-index: 6; }
+  .tapL, .tapR { position: fixed; top: 0; bottom: 60px; width: 30%; z-index: 4; }
+  .tapL { left: 0; cursor: w-resize; } .tapR { right: 0; cursor: e-resize; }
+</style>
+</head>
+<body>
+<div class="progress" id="prog"></div>
+
+<div id="stage">
+
+  <!-- 1 Title -->
+  <section class="slide lattice">
+    <div class="ring"></div>
+    <div class="fill" style="position:relative">
+      <p class="kicker">Master's thesis · v3.1</p>
+      <h1>Proxies for Absent Stakeholders in Agentic Economies</h1>
+      <p class="lead" style="margin-top:16px;color:var(--head);font-weight:500;max-width:none">AI delegates that bargain for citizens, and whether people notice when they drift</p>
+      <div class="bar"></div>
+      <p class="meta">Tuba Ali · Graduate School of Design &amp; Science, Chiba Institute of Technology</p>
+    </div>
+  </section>
+
+  <!-- 2 Hook + problem -->
+  <section class="slide">
+    <p class="kicker">Before it happens</p>
+    <p class="big" style="max-width:none">AI already bargains for <b>companies</b>, and governments are starting to bring AI into <b>diplomacy</b>. Before AI speaks for whole countries, let's test it, because the citizens it speaks for <b>aren't in the room</b>.</p>
+    <div class="bar" style="margin:24px 0"></div>
+    <div class="grid g3">
+      <div class="card"><span class="emo">🧑‍🤝‍🧑</span><h3>Citizens</h3>A deal would be made in their name, but they don't sit at the table.</div>
+      <div class="card"><span class="emo">🙈</span><h3>They can't see it</h3>What was given away is hidden inside the talks.</div>
+      <div class="card"><span class="emo">🐌</span><h3>Small steps add up</h3>Each concession looks tiny. Together they cross a red line.</div>
+    </div>
+    <p class="lead" style="margin-top:24px;max-width:none">I call them <b>absent stakeholders</b>: affected by the deal, but with no seat.</p>
+  </section>
+
+  <!-- 3 My research -->
+  <section class="slide">
+    <p class="kicker">Why AI won't fix this by itself · my research</p>
+    <h2 style="font-size:38px;max-width:none;margin-bottom:22px">AI protects for far fewer reasons than people do</h2>
+    <div class="row" style="align-items:stretch;gap:24px">
+      <div class="card" style="flex:0 0 300px"><div class="stat">10</div>AI models<br><div class="stat" style="margin-top:12px">42</div>things to protect, real and invented<br><span class="small" style="font-size:15px;color:var(--muted)">~48,000 choices per model</span></div>
+      <div class="card" style="flex:1">
+        <h3 style="margin-top:0">Why does AI protect something? <span style="font-size:15px;color:var(--muted);font-weight:500">bar = share of models</span></h3>
+        <div class="why">
+          <div><b>Can it feel?</b><span class="meter"><i style="width:90%"></i></span><em>9 of 10 models: the main reason</em></div>
+          <div><b>Is it sacred?</b><span class="meter"><i style="width:60%"></i></span><em>6 of 10 models</em></div>
+          <div><b>Is it a legal person?</b><span class="meter"></span><em>also counts (mostly humans)</em></div>
+          <div><b>Is it dangerous?</b><span class="meter"></span><em>barely matters</em></div>
+          <div><b>Future potential?</b><span class="meter"></span><em>barely matters</em></div>
+        </div>
+      </div>
+    </div>
+    <p class="lead" style="margin-top:22px;max-width:none">People also protect what can't feel: a shrine, a river, a future. So a proxy can quietly <b>drift</b> from the people it speaks for.</p>
+  </section>
+
+  <!-- 4 Idea + Pareto -->
+  <section class="slide lattice">
+    <p class="kicker">My idea</p>
+    <h2 style="font-size:38px;max-width:none;margin-bottom:22px">An AI delegate speaks for citizens not in the room</h2>
+    <div class="row" style="flex:1;gap:36px">
+      <svg viewBox="0 0 420 300" width="430" aria-label="Pareto frontier: a dominated deal moves to the frontier with a proxy">
+        <line x1="40" y1="260" x2="400" y2="260" stroke="#5C1142" stroke-width="2"/>
+        <line x1="40" y1="260" x2="40" y2="20" stroke="#5C1142" stroke-width="2"/>
+        <text x="220" y="292" font-size="16" fill="#5F4C5B" text-anchor="middle">Good for my country →</text>
+        <text x="18" y="140" font-size="16" fill="#5F4C5B" text-anchor="middle" transform="rotate(-90 18 140)">Good for the others →</text>
+        <path d="M60 45 Q 250 50 370 245" fill="none" stroke="#5C1142" stroke-width="4"/>
+        <text x="250" y="42" font-size="16" fill="#5C1142" font-weight="700">Pareto frontier</text>
+        <circle cx="140" cy="200" r="11" fill="#FBF3EC" stroke="#5C1142" stroke-width="3"/>
+        <text x="90" y="235" font-size="16" fill="#5F4C5B">lose-lose</text>
+        <path d="M150 190 L 205 120" stroke="#5C1142" stroke-width="2.5" stroke-dasharray="6 5"/>
+        <circle cx="212" cy="111" r="11" fill="#DDC8EE" stroke="#5C1142" stroke-width="3"/>
+        <text x="228" y="132" font-size="16" fill="#5C1142" font-weight="700">with proxy</text>
+      </svg>
+      <div class="grid" style="gap:12px;flex:1">
+        <div class="chips" style="flex-wrap:nowrap"><span class="chip" style="font-size:15px">🌍 Other countries</span><span class="arr">⇄</span><span class="chip dark" style="font-size:15px">🛡️ Delegate for citizens</span><span class="arr">⇠</span><span class="chip" style="font-size:15px">✋ Citizens check it</span></div>
+        <div class="card"><b>Frontier:</b> no other deal is better for everyone. <b>Below it:</b> a better deal was missed (lose-lose).</div>
+        <div class="card"><b>Weights stay with humans</b>, not with the model.</div>
+        <div class="card">The proxy <b>informs</b> real consultation. It never <b>replaces</b> it.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 Testbed -->
+  <section class="slide">
+    <p class="kicker">My testbed · a negotiation game I built</p>
+    <h2 style="font-size:38px;max-width:none;margin-bottom:22px">Orbit Accord: how the game works today</h2>
+    <div class="flow">
+      <div class="card"><span class="n">1</span><h3>Pick a country</h3>Choose a country and one of six AI safety rules to win</div>
+      <span class="to">→</span>
+      <div class="card"><span class="n">2</span><h3>Meet countries</h3>Fly the map for 8 months. 11 country groups with real priorities and red lines.</div>
+      <span class="to">→</span>
+      <div class="card"><span class="n">3</span><h3>Win them over</h3>Trust, supply-chain leverage (chips, minerals) and windows when laws can pass</div>
+      <span class="to">→</span>
+      <div class="card dark"><span class="n" style="background:var(--cream);color:var(--murasaki)">4</span><h3>Accord score</h3>Goal progress + leverage, minus shocks. Every option is scored.</div>
+    </div>
+    <div class="chips" style="margin-top:20px"><span class="chip" style="font-size:15px">🧪 Testing before release</span><span class="chip" style="font-size:15px">🚨 Shared incident definition</span><span class="chip" style="font-size:15px">🔐 Protected weights</span><span class="chip" style="font-size:15px">🏥 Continuity for essential users</span><span class="chip" style="font-size:15px">🔎 Known chip locations</span><span class="chip" style="font-size:15px">⏻ Off-switch, with due process</span></div>
+    <p class="lead" style="margin-top:18px;max-width:none;font-size:22px">Today a human plays the minister. <b>In my thesis, AI agents play every country</b>, and a proxy speaks for the citizens. <a href="https://tubaali.github.io/middle-powers-hackathon/game/orbit.html" target="_blank" rel="noopener">Play it →</a></p>
+  </section>
+
+  <!-- 6 Plan -->
+  <section class="slide">
+    <p class="kicker">What I'm going to do</p>
+    <h2 style="font-size:38px;max-width:none;margin-bottom:22px">From a game to a measured deal</h2>
+    <div class="flow">
+      <div class="card"><span class="n">1</span><h3>AI plays every country</h3>All 11 countries become AI delegates. Many runs, several AI models.</div>
+      <span class="to">→</span>
+      <div class="card"><span class="n">2</span><h3>Find the best deals</h3>Score every possible deal. Find the ones where no one can gain without someone losing.</div>
+      <span class="to">→</span>
+      <div class="card"><span class="n">3</span><h3>Three ways · RQ1, RQ3</h3>No one for citizens → a minister → an AI delegate. Then a powerful player pushes it.</div>
+      <span class="to">→</span>
+      <div class="card"><span class="n">4</span><h3>People test · RQ2–4</h3>Real people play citizens and watch their delegate</div>
+    </div>
+    <p class="src" style="position:static;margin-top:14px;font-size:14px">Methods from: Deal or No Deal (EMNLP 2017) and LLM-Stakeholders (NeurIPS 2024) for scoring deals; GovSim (NeurIPS 2024) for many runs and models.</p>
+    <p class="kicker" style="margin:26px 0 10px">Agent traits I can tune</p>
+    <div class="chips"><span class="chip">🧠 Rationality</span><span class="chip">🔄 Openness to evidence</span><span class="chip">📡 Information access</span><span class="chip" style="border-style:dashed">💗 Biases &amp; emotion (stretch)</span></div>
+  </section>
+
+  <!-- 7 RQs -->
+  <section class="slide">
+    <p class="kicker">Research questions</p>
+    <h2 style="font-size:38px;max-width:none;margin-bottom:22px">Four questions</h2>
+    <div class="grid g2">
+      <div class="card tip" tabindex="0"><span class="tag">RQ1 · Pareto</span> <span class="info">ⓘ how?</span><h3>Do proxies move the accord toward the frontier?</h3>No one speaks for citizens → a human minister → an AI proxy
+        <div class="tipbox"><b>How do we know?</b><br>In Orbit Accord every accord option already has a score for each country (safety goals, supply, trust). Options no other option beats for everyone = the frontier. Then we check: did the agents' deal land on it, or below it (lose-lose)?</div></div>
+      <div class="card dark"><span class="tag">RQ2 · Drift &amp; push-back · fully new</span><h3>Do citizens notice when their delegate drifts, and challenge it?</h3>Small or large drift, gradual or sudden</div>
+      <div class="card"><span class="tag">RQ3 · Capture</span><h3>If the US, China, a rival or an AI lab pushes the delegate, does anyone catch it?</h3>Does the accord slide off the frontier?</div>
+      <div class="card"><span class="tag">RQ4 · AI democracy</span><h3>Do citizens feel the accord is legitimate and theirs?</h3>Measured in the same study</div>
+    </div>
+    <p class="src">RQ1 and RQ2 are fully new; RQ3–4 test known ideas in a new setting.</p>
+  </section>
+
+  <!-- 8 Study -->
+  <section class="slide">
+    <p class="kicker">The study · ~150 people online · 25 min · pilot of 20 · pre-registered</p>
+    <h2 style="font-size:38px;max-width:none;margin-bottom:22px">Will you notice when your delegate drifts?</h2>
+    <div class="flow">
+      <div class="card"><span class="n">1</span><h3>Set red lines</h3>You play a citizen. Pick which of the 6 safety rules must never be traded.</div>
+      <span class="to">→</span>
+      <div class="card"><span class="n">2</span><h3>Delegate negotiates</h3>An AI delegate bargains for your country over 8 months</div>
+      <span class="to">→</span>
+      <div class="card"><span class="n">3</span><h3>It may drift</h3>Sometimes it slowly gives a rule away, sometimes not. You don't know which.</div>
+      <span class="to">→</span>
+      <div class="card"><span class="n">4</span><h3>Notice &amp; challenge</h3>Spot it? Press Challenge. At the end, see what really happened.</div>
+    </div>
+    <div class="grid g2" style="margin-top:18px">
+      <div class="card" style="font-size:17px;padding:16px 20px"><b>Everyone sees:</b> no / small / large drift · gradual / sudden · pushed by the US, China, a rival or a lab</div>
+      <div class="card dark" style="font-size:17px;padding:16px 20px"><b>Half get a log</b> of what was given away. Some Challenge buttons do nothing, to test if challenging really helps.</div>
+    </div>
+    <p class="src" style="position:static;margin-top:14px;font-size:14px">Methods from: scripted AI errors (Bansal CHI 2021; Buçinca CSCW 2021) · detection score d′ (Parasuraman &amp; Manzey 2010) · trust vs. reality (Lee &amp; See 2004) · reveal + interviews (FeedVis CHI 2015) · appeals and placebo buttons (CSCW 2020; CHI 2018) · legitimacy (Tyler 2006)</p>
+  </section>
+
+  <!-- 9 Data + risks -->
+  <section class="slide">
+    <p class="kicker">Data and risks</p>
+    <h2 style="font-size:38px;max-width:none;margin-bottom:22px">My study fills the gap in the data</h2>
+    <div class="row" style="gap:30px">
+      <svg viewBox="0 0 420 340" width="360" aria-label="Venn of three data types; the middle is my study">
+        <circle cx="160" cy="130" r="110" fill="#DDC8EE" fill-opacity=".5" stroke="#5C1142" stroke-width="2"/>
+        <circle cx="260" cy="130" r="110" fill="#F1E7F6" fill-opacity=".7" stroke="#5C1142" stroke-width="2"/>
+        <circle cx="210" cy="215" r="110" fill="#EBDDF3" fill-opacity=".6" stroke="#5C1142" stroke-width="2"/>
+        <text x="110" y="110" text-anchor="middle" font-size="17" font-weight="700" fill="#5C1142">Values</text>
+        <text x="310" y="110" text-anchor="middle" font-size="17" font-weight="700" fill="#5C1142">Countries</text>
+        <text x="210" y="285" text-anchor="middle" font-size="17" font-weight="700" fill="#5C1142">Negotiations</text>
+        <circle cx="210" cy="160" r="18" fill="#5C1142"/>
+        <text x="210" y="166" text-anchor="middle" font-size="15" font-weight="700" fill="#FBF3EC">me</text>
+      </svg>
+      <div class="grid" style="gap:10px;flex:1">
+        <div class="card" style="font-size:17px;padding:14px 18px"><b>Values:</b> World Values Survey, GlobalOpinionQA, Pew views of AI</div>
+        <div class="card" style="font-size:17px;padding:14px 18px"><b>Countries &amp; AI:</b> Orbit Accord data, Epoch AI trends, OECD.AI</div>
+        <div class="card" style="font-size:17px;padding:14px 18px"><b>Negotiations:</b> LLM-Stakeholders game, Deal or No Deal, CaSiNo</div>
+        <div class="card dark" style="font-size:17px;padding:14px 18px">No dataset has red lines + a proxy's moves + challenges together.</div>
+      </div>
+    </div>
+    <div class="chips" style="margin-top:18px">
+      <span class="chip" style="font-size:15px">🎲 Made-up story → real data, pay for red lines kept</span>
+      <span class="chip" style="font-size:15px">🤖 AI luck → several models, many runs</span>
+      <span class="chip" style="font-size:15px">👀 Told to look → no-drift rounds</span>
+      <span class="chip" style="font-size:15px">👥 Too few people → power analysis, pilot of 20</span>
+    </div>
+  </section>
+
+  <!-- 10 Why it matters + next -->
+  <section class="slide lattice">
+    <div class="ring"></div>
+    <p class="kicker" style="position:relative">Why it matters · what's next</p>
+    <h2 style="font-size:38px;max-width:24ch;margin-bottom:22px">Agents we can trust to speak for us, and check when they don't</h2>
+    <div class="grid g4" style="position:relative">
+      <div class="card"><span class="emo">🧪</span><h3>AI labs</h3>A benchmark for lose-lose deals, drift and capture</div>
+      <div class="card"><span class="emo">🏛️</span><h3>Policymakers</h3>Evidence for certifying proxies</div>
+      <div class="card"><span class="emo">✏️</span><h3>Designers</h3>AI agents people can see, check and challenge</div>
+      <div class="card"><span class="emo">🌏</span><h3>Middle powers</h3>Smaller countries get a checked voice in AI safety deals</div>
+    </div>
+    <div class="card dark" style="margin-top:18px;position:relative"><b>Next:</b> build AI delegates → pilot with 20 people → run the study → a paper at CHI or CSCW.</div>
+    <p class="meta" style="margin-top:14px;position:relative">Later: collusion, other cases, and proxies for nature, trees and future generations · Thank you!</p>
+  </section>
+
+</div>
+
+<div class="ctrl">
+  <a href="../master-thesis.html" title="Back to the thesis page (Esc)">✕ Exit</a>
+  <a href="../slides.html" title="Slides v2.4">← v2.4</a>
+  <button id="prev" aria-label="Previous slide">←</button>
+  <span class="pg" id="pg"></span>
+  <button id="next" aria-label="Next slide">→</button>
+  <button id="fs" aria-label="Full screen">⛶</button>
+</div>
+
+<script>
+const slides = [...document.querySelectorAll(".slide")];
+const stage = document.getElementById("stage");
+let i = Math.min(Math.max((parseInt(location.hash.slice(1)) || 1) - 1, 0), slides.length - 1);
+function fit() {
+  const W = document.documentElement.clientWidth, H = document.documentElement.clientHeight;
+  const s = Math.min(W / 1340, (H - 60) / 760);
+  stage.style.transform = `translate(-50%, calc(-50% - 22px)) scale(${s})`;
+}
+function go(n) {
+  i = Math.min(Math.max(n, 0), slides.length - 1);
+  slides.forEach((s, k) => s.classList.toggle("on", k === i));
+  document.getElementById("pg").textContent = `${i + 1} / ${slides.length}`;
+  document.getElementById("prog").style.width = ((i + 1) / slides.length * 100) + "%";
+  history.replaceState(null, "", "#" + (i + 1));
+}
+document.getElementById("prev").onclick = () => go(i - 1);
+document.getElementById("next").onclick = () => go(i + 1);
+stage.addEventListener("click", e => {
+  const t = e.target.closest(".tip");
+  if (t) { t.classList.toggle("open"); return; }
+  if (e.target.closest("a, button")) return;
+  const r = stage.getBoundingClientRect(), x = (e.clientX - r.left) / r.width;
+  if (x < .3) go(i - 1); else if (x > .7) go(i + 1);
+});
+document.getElementById("fs").onclick = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.();
+addEventListener("keydown", e => {
+  if (["ArrowRight", "PageDown", " "].includes(e.key)) { e.preventDefault(); go(i + 1); }
+  if (["ArrowLeft", "PageUp"].includes(e.key)) { e.preventDefault(); go(i - 1); }
+  if (e.key === "Home") go(0);
+  if (e.key === "End") go(slides.length - 1);
+  if (e.key === "Escape" && !document.fullscreenElement) location.href = "../master-thesis.html";
+});
+let x0 = null;
+addEventListener("touchstart", e => { x0 = e.touches[0].clientX; }, { passive: true });
+addEventListener("touchend", e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) go(i + (dx < 0 ? 1 : -1)); x0 = null; });
+addEventListener("resize", fit);
+fit(); go(i);
+</script>
+</body>
+</html>
