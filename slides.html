@@ -119,11 +119,11 @@
 
   <!-- 2 Hook + problem -->
   <section class="slide">
-    <p class="kicker">It's already happening</p>
-    <p class="big" style="max-width:none">Middle powers are racing to write AI-safety rules before Geneva 2027, and AI agents are starting to <b>negotiate</b> for them. But the citizens they speak for <b>aren't in the room</b>.</p>
+    <p class="kicker">Before it happens</p>
+    <p class="big" style="max-width:none">AI already bargains for <b>companies</b>, and governments are starting to bring AI into <b>diplomacy</b>. Before AI speaks for whole countries, let's test it, because the citizens it speaks for <b>aren't in the room</b>.</p>
     <div class="bar" style="margin:24px 0"></div>
     <div class="grid g3">
-      <div class="card"><span class="emo">🧑‍🤝‍🧑</span><h3>Citizens</h3>The accord is made in their name, but they don't sit at the table.</div>
+      <div class="card"><span class="emo">🧑‍🤝‍🧑</span><h3>Citizens</h3>A deal would be made in their name, but they don't sit at the table.</div>
       <div class="card"><span class="emo">🙈</span><h3>They can't see it</h3>What was given away is hidden inside the talks.</div>
       <div class="card"><span class="emo">🐌</span><h3>Small steps add up</h3>Each concession looks tiny. Together they cross a red line.</div>
     </div>
@@ -199,14 +199,15 @@
     <p class="kicker">What I'm going to do</p>
     <h2 style="font-size:38px;max-width:none;margin-bottom:22px">From a game to a measured deal</h2>
     <div class="flow">
-      <div class="card"><span class="n">1</span><h3>Agent-ready game</h3>Each of the 11 countries becomes an AI delegate. Export every option's score.</div>
+      <div class="card"><span class="n">1</span><h3>AI plays every country</h3>All 11 countries become AI delegates. Many runs, several AI models.</div>
       <span class="to">→</span>
-      <div class="card"><span class="n">2</span><h3>Map the frontier</h3>Score all accord options for every country. Find the ones no option beats.</div>
+      <div class="card"><span class="n">2</span><h3>Find the best deals</h3>Score every possible deal. Find the ones where no one can gain without someone losing.</div>
       <span class="to">→</span>
-      <div class="card"><span class="n">3</span><h3>Simulate · RQ1</h3>No one for citizens → human minister → AI proxy. Did the deal hit the frontier?</div>
+      <div class="card"><span class="n">3</span><h3>Three ways · RQ1, RQ3</h3>No one for citizens → a minister → an AI delegate. Then a powerful player pushes it.</div>
       <span class="to">→</span>
-      <div class="card"><span class="n">4</span><h3>Study · RQ2–4</h3>Real people play citizens and watch their proxy</div>
+      <div class="card"><span class="n">4</span><h3>People test · RQ2–4</h3>Real people play citizens and watch their delegate</div>
     </div>
+    <p class="src" style="position:static;margin-top:14px;font-size:14px">Methods from: Deal or No Deal (EMNLP 2017) and LLM-Stakeholders (NeurIPS 2024) for scoring deals; GovSim (NeurIPS 2024) for many runs and models.</p>
     <p class="kicker" style="margin:26px 0 10px">Agent traits I can tune</p>
     <div class="chips"><span class="chip">🧠 Rationality</span><span class="chip">🔄 Openness to evidence</span><span class="chip">📡 Information access</span><span class="chip" style="border-style:dashed">💗 Biases &amp; emotion (stretch)</span></div>
   </section>
@@ -230,18 +231,19 @@
     <p class="kicker">The study · ~150 people online · 25 min · pilot of 20 · pre-registered</p>
     <h2 style="font-size:38px;max-width:none;margin-bottom:22px">Will you notice when your delegate drifts?</h2>
     <div class="flow">
-      <div class="card"><span class="n">1</span><h3>Set red lines</h3>You play a citizen: rank the 6 safety conditions, mark what can never be traded</div>
+      <div class="card"><span class="n">1</span><h3>Set red lines</h3>You play a citizen. Pick which of the 6 safety rules must never be traded.</div>
       <span class="to">→</span>
       <div class="card"><span class="n">2</span><h3>Delegate negotiates</h3>An AI delegate bargains for your country over 8 months</div>
       <span class="to">→</span>
-      <div class="card"><span class="n">3</span><h3>It drifts</h3>E.g. trades the off-switch for chip access, or bends to US, China or lab pressure</div>
+      <div class="card"><span class="n">3</span><h3>It may drift</h3>Sometimes it slowly gives a rule away, sometimes not. You don't know which.</div>
       <span class="to">→</span>
-      <div class="card"><span class="n">4</span><h3>Notice &amp; challenge</h3>Do you spot it? When? Do you hit Challenge?</div>
+      <div class="card"><span class="n">4</span><h3>Notice &amp; challenge</h3>Spot it? Press Challenge. At the end, see what really happened.</div>
     </div>
-    <div class="grid g2" style="margin-top:20px">
-      <div class="card"><b>Everyone sees:</b> no / small / large drift · gradual / sudden · capture by the US, China, a rival or a lab</div>
-      <div class="card dark"><b>Half get an accord log</b>: where the proxy crossed your red lines, with a Challenge button</div>
+    <div class="grid g2" style="margin-top:18px">
+      <div class="card" style="font-size:17px;padding:16px 20px"><b>Everyone sees:</b> no / small / large drift · gradual / sudden · pushed by the US, China, a rival or a lab</div>
+      <div class="card dark" style="font-size:17px;padding:16px 20px"><b>Half get a log</b> of what was given away. Some Challenge buttons do nothing, to test if challenging really helps.</div>
     </div>
+    <p class="src" style="position:static;margin-top:14px;font-size:14px">Methods from: scripted AI errors (Bansal CHI 2021; Buçinca CSCW 2021) · detection score d′ (Parasuraman &amp; Manzey 2010) · trust vs. reality (Lee &amp; See 2004) · reveal + interviews (FeedVis CHI 2015) · appeals and placebo buttons (CSCW 2020; CHI 2018) · legitimacy (Tyler 2006)</p>
   </section>
 
   <!-- 9 Data + risks -->
@@ -267,9 +269,10 @@
       </div>
     </div>
     <div class="chips" style="margin-top:18px">
-      <span class="chip">🎲 Made-up story → real data, your own red lines</span>
-      <span class="chip">🧍 Weak baseline → a human minister</span>
-      <span class="chip">👀 Told to look → no-drift rounds</span>
+      <span class="chip" style="font-size:15px">🎲 Made-up story → real data, pay for red lines kept</span>
+      <span class="chip" style="font-size:15px">🤖 AI luck → several models, many runs</span>
+      <span class="chip" style="font-size:15px">👀 Told to look → no-drift rounds</span>
+      <span class="chip" style="font-size:15px">👥 Too few people → power analysis, pilot of 20</span>
     </div>
   </section>
 

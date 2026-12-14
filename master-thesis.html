@@ -210,7 +210,12 @@
   .step small { display: block; color: var(--muted); font-size: 12.5px; line-height: 1.35; max-height: 0; overflow: hidden; transition: max-height .25s; }
   .step:hover small, .step:focus-visible small, .step.open small { max-height: 90px; }
   .step:hover, .step.open { border-color: var(--murasaki); }
-  @media (max-width: 680px) { .steps { grid-template-columns: 1fr 1fr; } }
+  .steps.five { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .mtab td { font-size: 14px; }
+  .mtab td:first-child { white-space: normal; font-size: 14px; }
+  .mtab .c { text-decoration: none; }
+  .mtab .c:hover { background: var(--murasaki); color: var(--cream); }
+  @media (max-width: 680px) { .steps, .steps.five { grid-template-columns: 1fr 1fr; } .mtab th:nth-child(2), .mtab td:nth-child(2) { display: none; } }
   .later { font-size: 14px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 14px; margin: 0; }
 
   footer { max-width: 1240px; margin: 0 auto; padding: 18px 16px 40px; color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); }
@@ -282,7 +287,7 @@
         <h2><span class="num">01</span>Where I am now</h2>
         <button class="pill" onclick="document.getElementById('adv').showModal()">Advisor's 2 questions ↗</button>
       </div>
-      <p class="statement">Middle powers are racing to write AI-safety rules into law before the Geneva AI Summit (June 2027), and AI agents are starting to negotiate for them. When an AI delegate bargains for citizens who aren't in the room, does it reach accords that are better for everyone, on the <button class="term" data-pop="pareto">Pareto frontier</button>, and can those citizens notice and push back when it trades away their red lines?</p>
+      <p class="statement">AI already bargains for <a href="https://brp-prod-bcc.bloomberg.com/news/articles/2023-04-26/walmart-uses-pactum-ai-tools-to-handle-vendor-negotiations" target="_blank" rel="noopener">companies</a>, and governments are starting to bring AI into <a href="https://uscpublicdiplomacy.org/blog/rethinking-diplomatic-negotiations-age-ai" target="_blank" rel="noopener">diplomacy</a>. Before AI speaks for whole countries, let's test it: does it make better deals, on the <button class="term" data-pop="pareto">Pareto frontier</button>, and would citizens notice if it stopped listening to them?</p>
 
       <table class="table">
         <tr><th>RQ</th><th>Question</th><th>Measure</th></tr>
@@ -333,16 +338,30 @@
     </section>
 
     <section>
-      <h2><span class="num">03</span>The study</h2>
-      <p class="hint">Tap a step.</p>
-      <div class="steps" id="steps"></div>
-      <div class="split reveal" style="margin-top:14px">
-        <div class="box"><h3>Everyone sees</h3>
-          <ul><li>Drift: none · small · large</li><li>Shape: gradual · sudden</li><li>Capture: the US, China, a rival or an AI lab</li></ul></div>
-        <div class="box"><h3>Half get an accord log</h3>
-          <ul><li>Shows where the proxy crossed your red lines</li><li>With a <strong>Challenge</strong> button</li><li>Then: see other citizens' challenges</li></ul></div>
-      </div>
-      <p class="small" style="margin:8px 0 0">~150 people online · 25 min · pilot of 20 first · pre-registered.</p>
+      <h2><span class="num">03</span>How I'll run it</h2>
+      <p class="hint">Two parts. Tap a step to read it in plain words.</p>
+      <h3>🎮 Part A · Computer test <span class="small">(RQ1, RQ3)</span></h3>
+      <div class="steps" id="stepsA"></div>
+      <h3 style="margin-top:18px">🧑‍🤝‍🧑 Part B · People test <span class="small">(RQ2–4 · ~150 people online · 25 min)</span></h3>
+      <div class="steps five" id="stepsB"></div>
+
+      <div class="newhd"><h3>Every choice comes from a tested method</h3></div>
+      <table class="table mtab">
+        <tr><th>What I do</th><th>In plain words</th><th>Method from</th></tr>
+        <tr><td>AI agents play all countries, many runs, several AI models</td><td>Run it many times so luck doesn't decide</td><td><div class="chips"><a class="c" href="https://arxiv.org/abs/2404.16698" target="_blank" rel="noopener">GovSim 2024</a><a class="c" href="https://arxiv.org/abs/2309.17234" target="_blank" rel="noopener">LLM-Stakeholders 2024</a></div></td></tr>
+        <tr><td>Score each deal: agreement, joint score, distance to the Pareto frontier</td><td>Did they agree? Did everyone gain? Was a better deal missed?</td><td><div class="chips"><a class="c" href="https://arxiv.org/abs/1706.05125" target="_blank" rel="noopener">Deal or No Deal 2017</a><a class="c" href="https://arxiv.org/abs/2309.17234" target="_blank" rel="noopener">LLM-Stakeholders 2024</a></div></td></tr>
+        <tr><td>Online experiment, different groups, plan written in advance</td><td>Different people get different versions, and I can't change my mind later</td><td><div class="chips"><a class="c" href="https://arxiv.org/abs/2006.14779" target="_blank" rel="noopener">Bansal CHI 2021</a><a class="c" href="https://arxiv.org/abs/2102.09692" target="_blank" rel="noopener">Buçinca CSCW 2021</a><a class="c" href="https://osf.io/prereg/" target="_blank" rel="noopener">OSF pre-registration</a></div></td></tr>
+        <tr><td>Scripted drift</td><td>I decide when the AI slips, so I can measure who spots it</td><td><div class="chips"><a class="c" href="https://arxiv.org/abs/2006.14779" target="_blank" rel="noopener">Bansal CHI 2021</a><a class="c" href="https://arxiv.org/abs/2102.09692" target="_blank" rel="noopener">Buçinca CSCW 2021</a></div></td></tr>
+        <tr><td>Detection score (d′) and rounds to notice</td><td>Did you spot real drift, without crying wolf?</td><td><div class="chips"><a class="c" href="https://doi.org/10.1177/0018720810376055" target="_blank" rel="noopener">Parasuraman &amp; Manzey 2010</a></div></td></tr>
+        <tr><td>Accord log vs. no log</td><td>Does seeing what was given away help?</td><td><div class="chips"><a class="c" href="https://doi.org/10.1145/2702123.2702556" target="_blank" rel="noopener">FeedVis CHI 2015</a><a class="c" href="https://doi.org/10.1145/2858036.2858402" target="_blank" rel="noopener">Kizilcec CHI 2016</a></div></td></tr>
+        <tr><td>Challenge button, and one that does nothing</td><td>Does challenging help, or does it just feel good?</td><td><div class="chips"><a class="c" href="https://doi.org/10.1145/3415238" target="_blank" rel="noopener">Appeals CSCW 2020</a><a class="c" href="https://doi.org/10.1145/3173574.3173590" target="_blank" rel="noopener">Placebo controls CHI 2018</a><a class="c" href="https://doi.org/10.1145/3706598.3714197" target="_blank" rel="noopener">CHI 2025</a></div></td></tr>
+        <tr><td>Trust vs. what the delegate really did</td><td>Do you trust it as much as it deserves, no more, no less?</td><td><div class="chips"><a class="c" href="https://doi.org/10.1518/hfes.46.1.50_30392" target="_blank" rel="noopener">Lee &amp; See 2004</a></div></td></tr>
+        <tr><td>Fairness, accountability, trust, control and legitimacy scales</td><td>Was it fair? Is it still your decision?</td><td><div class="chips"><a class="c" href="https://doi.org/10.1145/3415238" target="_blank" rel="noopener">Appeals CSCW 2020</a><a class="c" href="https://doi.org/10.1146/annurev.psych.57.102904.190038" target="_blank" rel="noopener">Tyler 2006</a><a class="c" href="https://doi.org/10.1145/3544548.3581161" target="_blank" rel="noopener">Yurrita CHI 2023</a></div></td></tr>
+        <tr><td>The reveal + 15–20 short interviews</td><td>Show what really happened, then talk about it</td><td><div class="chips"><a class="c" href="https://doi.org/10.1145/2702123.2702556" target="_blank" rel="noopener">FeedVis CHI 2015</a></div></td></tr>
+        <tr><td>Pay for red lines kept</td><td>So the game matters to you</td><td><div class="chips"><a class="c" href="https://doi.org/10.1038/s41586-025-09505-x" target="_blank" rel="noopener">Köbis Nature 2025</a></div></td></tr>
+        <tr><td>Power analysis, pilot of 20 first</td><td>Enough people to trust the result</td><td><div class="chips"><a class="c" href="https://doi.org/10.3758/BF03193146" target="_blank" rel="noopener">G*Power</a></div></td></tr>
+      </table>
+      <p class="small" style="margin:8px 0 0">The methods are standard. What's new is putting them together: an AI delegate for absent citizens, drift inside a negotiation, capture, and legitimacy.</p>
     </section>
 
     <section>
@@ -416,7 +435,7 @@
       <li><strong>Ecocentric AI alignment</strong>: proxies that stay faithful and can't be captured.</li>
     </ol>
     <h3>2 · What question is worth answering, and for whom?</h3>
-    <p class="statement">When AI delegates negotiate safer-AI rules for middle powers, do they reach accords that are better for everyone, and can the citizens they represent notice and challenge it when the delegate trades away their red lines?</p>
+    <p class="statement">Before AI delegates negotiate safer-AI rules for countries, do they reach accords that are better for everyone, and can the citizens they represent notice and challenge it when the delegate trades away their red lines?</p>
     <table class="table">
       <tr><th>For</th><th>Why</th></tr>
       <tr><td>AI labs</td><td>A benchmark for dominated outcomes, deception and capture (AI safety)</td></tr>
@@ -531,11 +550,12 @@ $("traits").querySelectorAll("input").forEach(r => { tune(+r.dataset.i, +r.value
 
 /* ---------- Risk cards ---------- */
 $("risks").innerHTML = [
-  ["🎲", "A made-up story", "Real country data; each person sets their own red lines"],
-  ["🧍", "Straw-man baseline", "Compare with a human minister, not with nothing"],
-  ["👀", "People told to look", "Include no-drift rounds to count false alarms"],
-  ["🧼", "Consent-washing", "Proxies inform consultation, never replace it"],
-  ["🎯", "Scope creep", "One game, one study; the rest after"]
+  ["🎲", "A made-up story", "Real country data; your own red lines; pay for red lines kept"],
+  ["🤖", "AI results can be luck", "Several AI models, many runs, error bars"],
+  ["🧍", "Straw-man baseline", "Compare with a minister, not with nothing"],
+  ["👀", "Told to look", "No-drift rounds count false alarms"],
+  ["👥", "Too few people", "Power analysis; pilot of 20 first"],
+  ["🧼", "Consent-washing", "Delegates inform people, never replace them"]
 ].map(([e, n, f]) => `<div class="risk reveal"><div class="top"><span class="emo" aria-hidden="true">${e}</span><b>${n}</b></div><div class="fix">${f}</div></div>`).join("");
 
 /* Slide-in when scrolled into view */
@@ -549,14 +569,21 @@ const io = new IntersectionObserver(es => es.forEach(e => {
 document.querySelectorAll(".reveal").forEach(el => io.observe(el));
 
 /* ---------- Study steps ---------- */
-$("steps").innerHTML = [
-  ["✍️", "1 · Set red lines", "You play a citizen. Rank the 6 safety conditions and mark what can never be traded."],
-  ["🤖", "2 · Delegate negotiates", "An AI delegate bargains for your country over 8 months before Geneva."],
-  ["🐌", "3 · It drifts", "It may trade a condition for chip access, slowly or suddenly, or under US, China or lab pressure."],
-  ["✋", "4 · Notice & challenge", "Do you spot it? When? Do you hit Challenge? Do you still feel heard?"]
-].map(([e, n, d]) => `<button class="step reveal"><span class="emo" aria-hidden="true">${e}</span><b>${n}</b><small>${d}</small></button>`).join("");
-$("steps").querySelectorAll(".step").forEach(b => b.addEventListener("click", () => b.classList.toggle("open")));
-$("steps").querySelectorAll(".reveal").forEach(el => io.observe(el));
+const stepHTML = ([e, n, d]) => `<button class="step reveal"><span class="emo" aria-hidden="true">${e}</span><b>${n}</b><small>${d}</small></button>`;
+$("stepsA").innerHTML = [
+  ["🤖", "A1 · AI plays every country", "AI agents play all 11 countries in Orbit Accord, many times over."],
+  ["🔁", "A2 · Three ways", "No one speaks for citizens · a minister with a fixed brief · an AI delegate."],
+  ["📊", "A3 · Score the deal", "Is it a deal where no one can gain without someone losing? Or was a better deal missed?"],
+  ["🫸", "A4 · Push it", "The US, China, a rival or an AI lab leans on the delegate. Does the deal get worse?"]
+].map(stepHTML).join("");
+$("stepsB").innerHTML = [
+  ["✍️", "B1 · Set red lines", "You play a citizen. Pick which of the 6 safety rules must never be traded."],
+  ["🤖", "B2 · Watch your delegate", "An AI delegate bargains for your country over 8 months."],
+  ["🐌", "B3 · It may drift", "Sometimes it slowly gives a rule away, sometimes it doesn't. You don't know which."],
+  ["✋", "B4 · Notice & challenge", "Spot it? Press Challenge. Half of you also get a log of what was given away."],
+  ["🔍", "B5 · The reveal", "At the end, see what really happened. Is the deal still yours?"]
+].map(stepHTML).join("");
+document.querySelectorAll(".step").forEach(b => { b.addEventListener("click", () => b.classList.toggle("open")); io.observe(b); });
 
 /* ---------- In the game ---------- */
 $("who").innerHTML = [
